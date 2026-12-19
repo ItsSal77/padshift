@@ -1,0 +1,290 @@
+{
+ "about": "Padshift controller registry. 'skins' are the pictures (SVG files in this folder, tagged with data-part names by tools/build-art.py). 'match' picks a picture for a connected controller: rules are tried top to bottom, every key in a rule must match (type = SDL gamepad type, vidpid = USB ids, guid = SDL GUID prefix, backend = SDL input backend, name = regular expression on the device name). Rules marked 'guess' show a 'picture guessed' badge. Button layouts themselves come from SDL and SDL_GameControllerDB (gamecontrollerdb.txt). To add a picture: drop <id>.svg here, add it to 'skins', and add a rule.",
+ "version": 1,
+ "skins": {
+  "ps5": {
+   "file": "ps5.svg",
+   "name": "DualSense",
+   "family": "ps",
+   "layout": "symmetric",
+   "labels": "ps5",
+   "credit": "al2009man",
+   "touchpad": "M 170 59 L 382 59 Q 389 59 388 66 L 372 160 Q 368 175 350 175 L 196 175 Q 178 175 174 160 L 160 66 Q 159 59 170 59 Z"
+  },
+  "ps4": {
+   "file": "ps4.svg",
+   "name": "DualShock 4",
+   "family": "ps",
+   "layout": "symmetric",
+   "labels": "ps4",
+   "credit": "al2009man"
+  },
+  "ps3": {
+   "file": "ps3.svg",
+   "name": "DualShock 3",
+   "family": "ps",
+   "layout": "symmetric",
+   "labels": "ps3",
+   "credit": "frolovlife"
+  },
+  "xboxseries": {
+   "file": "xboxseries.svg",
+   "name": "Xbox Series X|S",
+   "family": "xbox",
+   "layout": "asymmetric",
+   "labels": "xboxseries",
+   "credit": "al2009man"
+  },
+  "xboxone": {
+   "file": "xboxone.svg",
+   "name": "Xbox One",
+   "family": "xbox",
+   "layout": "asymmetric",
+   "labels": "xboxone",
+   "credit": "al2009man"
+  },
+  "xbox360": {
+   "file": "xbox360.svg",
+   "name": "Xbox 360",
+   "family": "xbox",
+   "layout": "asymmetric",
+   "labels": "xbox360",
+   "credit": "al2009man"
+  },
+  "switchpro": {
+   "file": "switchpro.svg",
+   "name": "Switch Pro",
+   "family": "nintendo",
+   "layout": "asymmetric",
+   "labels": "nintendo",
+   "credit": "al2009man"
+  }
+ },
+ "labels": {
+  "ps": {
+   "south": "@face.cross",
+   "east": "@face.circle",
+   "west": "@face.square",
+   "north": "@face.triangle",
+   "lb": "L1",
+   "rb": "R1",
+   "lt": "L2",
+   "rt": "R2",
+   "ls": "L3",
+   "rs": "R3",
+   "guide": "PS"
+  },
+  "ps5": {
+   "inherit": "ps",
+   "back": "Create",
+   "start": "Options",
+   "misc1": "Mute",
+   "touchpad": "@b.touchpad"
+  },
+  "ps4": {
+   "inherit": "ps",
+   "back": "Share",
+   "start": "Options",
+   "touchpad": "@b.touchpad"
+  },
+  "ps3": {
+   "inherit": "ps",
+   "back": "Select",
+   "start": "Start"
+  },
+  "xbox": {
+   "south": "A",
+   "east": "B",
+   "west": "X",
+   "north": "Y",
+   "lb": "LB",
+   "rb": "RB",
+   "lt": "LT",
+   "rt": "RT",
+   "ls": "LS",
+   "rs": "RS",
+   "guide": "Xbox",
+   "rp1": "P1",
+   "rp2": "P2",
+   "lp1": "P3",
+   "lp2": "P4"
+  },
+  "xboxseries": {
+   "inherit": "xbox",
+   "back": "View",
+   "start": "Menu",
+   "misc1": "Share"
+  },
+  "xboxone": {
+   "inherit": "xbox",
+   "back": "View",
+   "start": "Menu"
+  },
+  "xbox360": {
+   "inherit": "xbox",
+   "back": "Back",
+   "start": "Start"
+  },
+  "nintendo": {
+   "south": "B",
+   "east": "A",
+   "west": "Y",
+   "north": "X",
+   "lb": "L",
+   "rb": "R",
+   "lt": "ZL",
+   "rt": "ZR",
+   "ls": "@b.ls",
+   "rs": "@b.rs",
+   "back": "−",
+   "start": "+",
+   "guide": "Home",
+   "misc1": "Capture",
+   "rp1": "GR",
+   "lp1": "GL",
+   "touchpad": "C"
+  }
+ },
+ "targets": [
+  {
+   "id": "ps5",
+   "out": 3,
+   "skin": "ps5"
+  },
+  {
+   "id": "ps4",
+   "out": 2,
+   "skin": "ps4"
+  },
+  {
+   "id": "xboxseries",
+   "out": 1,
+   "skin": "xboxseries"
+  },
+  {
+   "id": "xboxone",
+   "out": 1,
+   "skin": "xboxone"
+  },
+  {
+   "id": "xbox360",
+   "out": 1,
+   "skin": "xbox360"
+  },
+  {
+   "id": "switchpro",
+   "out": 5,
+   "skin": "switchpro"
+  }
+ ],
+ "match": [
+  {
+   "skin": "ps5",
+   "type": [
+    "ps5"
+   ]
+  },
+  {
+   "skin": "ps4",
+   "type": [
+    "ps4"
+   ]
+  },
+  {
+   "skin": "ps3",
+   "type": [
+    "ps3"
+   ]
+  },
+  {
+   "skin": "switchpro",
+   "type": [
+    "switchpro",
+    "joyconpair"
+   ]
+  },
+  {
+   "skin": "xboxseries",
+   "vidpid": [
+    "045e:0b12",
+    "045e:0b13",
+    "045e:0b20",
+    "045e:0b21",
+    "045e:0b22"
+   ]
+  },
+  {
+   "skin": "xboxone",
+   "vidpid": [
+    "045e:02d1",
+    "045e:02dd",
+    "045e:02e3",
+    "045e:02ea",
+    "045e:02e0",
+    "045e:02fd",
+    "045e:0b00",
+    "045e:0b05"
+   ]
+  },
+  {
+   "skin": "xboxseries",
+   "type": [
+    "xboxone"
+   ]
+  },
+  {
+   "skin": "xbox360",
+   "type": [
+    "xbox360"
+   ]
+  },
+  {
+   "skin": "xbox360",
+   "backend": [
+    "xinput"
+   ]
+  },
+  {
+   "skin": "ps5",
+   "name": "dualsense|ps5",
+   "guess": true
+  },
+  {
+   "skin": "ps4",
+   "name": "dualshock ?4|ps4",
+   "guess": true
+  },
+  {
+   "skin": "ps3",
+   "name": "dualshock ?3|ps3|playstation\\(r\\) ?3|sixaxis",
+   "guess": true
+  },
+  {
+   "skin": "switchpro",
+   "name": "switch|nintendo|pro controller|8bitdo",
+   "guess": true
+  },
+  {
+   "skin": "xbox360",
+   "name": "xbox|x-box|xinput|360",
+   "guess": true
+  }
+ ],
+ "fallback": {
+  "asymmetric": "xbox360",
+  "symmetric": "ps3",
+  "default": "ps3"
+ },
+ "credits": {
+  "al2009man": {
+   "name": "Gamepad Asset Pack by AL2009man",
+   "license": "MIT",
+   "url": "https://github.com/AL2009man/Gamepad-Asset-Pack"
+  },
+  "frolovlife": {
+   "name": "gamepadviewer-skins by frolovlife",
+   "license": "MPL-2.0",
+   "url": "https://github.com/frolovlife/gamepadviewer-skins"
+  }
+ }
+}
