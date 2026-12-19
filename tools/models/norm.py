@@ -3,6 +3,7 @@ import bpy, sys, mathutils, math
 src, out, fix = sys.argv[-3], sys.argv[-2], sys.argv[-1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 if src.endswith('.obj'): bpy.ops.wm.obj_import(filepath=src)
+elif src.lower().endswith('.stl'): bpy.ops.wm.stl_import(filepath=src)
 else: bpy.ops.import_scene.gltf(filepath=src)
 sc=bpy.context.scene
 ms=[o for o in sc.objects if o.type=='MESH']
