@@ -1096,7 +1096,8 @@ function startOnlineChecks() {
     await checkOnline();
     onlineTimer = setTimeout(loop, 6 * 60 * 60 * 1000);
   };
-  onlineTimer = setTimeout(loop, process.env.PADSHIFT_UPDATE_FEED ? 1500 : 30 * 1000);
+  // soon after start, so someone opening an old Padshift sees the new version right away
+  onlineTimer = setTimeout(loop, process.env.PADSHIFT_UPDATE_FEED ? 1500 : 5 * 1000);
 }
 // an update waiting at start installs by itself (once per version, so a failed one can't loop)
 function autoApplyAtStart() {
