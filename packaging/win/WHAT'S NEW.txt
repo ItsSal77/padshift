@@ -1,6 +1,14 @@
-PADSHIFT 0.5.4 - WHAT'S NEW
+PADSHIFT 0.5.5 - WHAT'S NEW
 
-Fixed
+New languages
+- Padshift now speaks 10 languages: English, Arabic, Spanish, Portuguese,
+  French, German, Russian, Turkish, Chinese (Simplified) and Japanese.
+- Pick one in the welcome tour or in Settings -> Language. On first start
+  Padshift picks your Windows language by itself if it is one of these.
+- Chinese and Japanese use the Windows fonts made for them.
+- Anything not translated yet shows in English, so nothing is ever blank.
+
+Fixed in 0.5.4
 - The 3D button could disappear, with a message about graphics, after turning
   3D off and on or changing the picture. It now always stays, and 3D keeps
   working when you switch pictures.
@@ -27,5 +35,5 @@ Simpler choices (0.5.3 and 0.5.4)
 - If your PC can't show 3D, Padshift goes back to the flat pictures on its own.
 
 Everything else (remapping, dead zones, speed, light, vibration, adaptive
-triggers, hiding controllers, the tour, English/Arabic, themes) works exactly
+triggers, hiding controllers, the tour, themes) works exactly
 as before. Your settings are kept.

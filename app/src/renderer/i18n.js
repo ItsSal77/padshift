@@ -560,7 +560,7 @@
     'wel.done.1': 'الشريط في الأسفل يعرض التأخير مباشرة.', 'wel.done.2': 'اضغط أي زر في الصورة لتغييره.', 'wel.done.3': 'في الإعدادات تجد أياديك و«وصّل والعب».',
   };
 
-  const DICTS = { en, ar };
+  const DICTS = { en, ar, ...(window.PADSHIFT_LANGS || {}) };
   const RTL = { ar: true };
   let lang = 'en';
 
@@ -575,7 +575,8 @@
     document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
   }
   function pick(osLang) {
-    return String(osLang || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+    const p = String(osLang || '').toLowerCase().split(/[-_]/)[0];
+    return DICTS[p] ? p : 'en';
   }
   window.I18N = { t, setLang, pick, langs: () => Object.keys(DICTS), name: (l) => DICTS[l]['lang.name'], get lang() { return lang; }, dicts: DICTS };
 })();

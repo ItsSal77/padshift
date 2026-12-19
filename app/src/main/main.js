@@ -175,10 +175,10 @@ function loadSettings() {
   } catch (_) {
     settings = { ...DEFAULTS };
   }
-  // settings from 0.1: light/dark/system mode became five themes; Portuguese was removed
+  // settings from 0.1: light/dark/system mode became five themes; unknown languages fall back to English
   if (!THEMES[settings.theme]) settings.theme = settings.theme === 'light' ? 'light' : 'midnight';
   delete settings.palette;
-  if (settings.lang && settings.lang !== 'en' && settings.lang !== 'ar') settings.lang = 'en';
+  if (settings.lang && !['en', 'ar', 'es', 'pt', 'fr', 'de', 'ru', 'tr', 'zh', 'ja'].includes(settings.lang)) settings.lang = 'en';
   // a newer tour than the one last seen plays once (not when Windows starts Padshift quietly); profiles are kept
   if (settings.welcomeDone && (settings.tourSeen || 0) < TOUR && !START_HIDDEN) settings.welcomeDone = false;
 }

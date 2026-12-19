@@ -1131,7 +1131,7 @@
       <span class="tprev" style="--tb:${bg};--ta:${acc}"><i></i><i></i><i></i></span><b>${esc(t(`theme.${id}`))}</b></button>`).join('')}</div>`;
   }
   function langButtons() {
-    return `<div class="langs">${I18N.langs().map((l) => `<button class="langbtn ${l === I18N.lang ? 'on' : ''}" data-act="lang" data-v="${l}">${esc(I18N.name(l))}</button>`).join('')}</div>`;
+    return `<div class="langs">${I18N.langs().map((l) => `<button class="langbtn ${l === I18N.lang ? 'on' : ''}" lang="${l}" data-act="lang" data-v="${l}">${esc(I18N.name(l))}</button>`).join('')}</div>`;
   }
   const DEF_TARGETS = ['xboxseries', 'ps5', 'ps4', 'xbox360'];
   function defTargetSeg() {
