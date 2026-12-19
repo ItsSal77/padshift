@@ -94,5 +94,5 @@ If nothing appears when you start it:
 3. Still nothing: send the file padshift.log from %APPDATA%\Padshift
    (paste that into the File Explorer address bar).
 
-Padshift is free. New versions and help: https://github.com/kiom233/padshift
+Padshift is free. New versions and help: https://github.com/ItsSal77/padshift
 If you like it, you can buy me a coffee: https://ko-fi.com/saleh77

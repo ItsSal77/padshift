@@ -5,6 +5,6 @@
   "description": "One app for every controller: see it, remap it, and play it as any other controller.",
   "main": "src/main/main.js",
   "padshift": {
-    "updateRepo": "kiom233/padshift"
+    "updateRepo": "ItsSal77/padshift"
   }
 }
