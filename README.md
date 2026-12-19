@@ -7,8 +7,10 @@
 Use any controller in any PC game. Free, no ads, no account.</p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇ Download for Windows</b></a> · Linux coming soon ·
-  <a href="https://ko-fi.com/saleh77">☕ Buy me a coffee</a>
+  <a href="../../releases/latest"><b>⬇ Download for Windows</b></a> · Linux coming soon
+</p>
+<p align="center">
+  <a href="https://ko-fi.com/saleh77"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
 </p>
 
 ---
@@ -68,7 +70,9 @@ Click **Devices** at the top of the app. The Windows check there explains what's
 
 ## Support
 
-Padshift is free and will stay free. If it saved you some hassle, you can [buy me a coffee](https://ko-fi.com/saleh77). Thank you!
+Padshift is free and will stay free. If it saved you some hassle, you can buy me a coffee. Thank you!
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/saleh77)
 
 ## Credits
 
