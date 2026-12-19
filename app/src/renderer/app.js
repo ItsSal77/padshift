@@ -1203,7 +1203,7 @@
         <div><b>Padshift</b> <span class="muted num">${esc(t('about.version', { v: S.version }))}</span></div>
         <div class="row"><div class="lbl"><span>${esc(t('upd.auto'))}</span><small>${esc(t('upd.auto.help'))}</small></div>${toggle('s.autoUpdate', s.autoUpdate !== false)}</div>
         <div class="row"><div class="lbl"><span>${esc(t('upd.title'))}</span><small id="upd-status">${esc(updStatus())}</small></div>
-          <div class="btnrow"><button class="btnx sm" data-act="upd-open">${esc(t('upd.open'))}</button><button class="btnx sm" data-act="upd-check">${esc(t('upd.check'))}</button></div></div>
+          <div class="btnrow"><button class="btnx sm" data-act="upd-open">${esc(t('upd.open'))}</button>${S.checking ? `<button class="btnx sm checking" data-act="upd-check" disabled><i class="spin"></i><span>${esc(t('upd.checking'))}</span></button>` : `<button class="btnx sm" data-act="upd-check">${esc(t('upd.check'))}</button>`}</div></div>
         ${S.update && S.update.repo ? `<div class="row"><div class="lbl"><span>${esc(t('about.gh'))}</span><small>${esc(t('about.gh.help'))}</small></div>
           <div class="btnrow"><button class="btnx sm" data-act="gh-releases">${esc(t('about.gh.notes'))}</button><button class="btnx sm" data-act="gh-issue">${esc(t('about.gh.issue'))}</button></div></div>` : ''}
         <div class="row"><div class="lbl"><span>${esc(t('wel.replay'))}</span><small>${esc(t('wel.replay.help'))}</small></div><button class="btnx sm" data-act="wel-replay">${esc(t('wel.replay.btn'))}</button></div>
@@ -1513,17 +1513,21 @@
     const u = S.update;
     const el = $('#upd');
     if (!el) return;
-    const show = u && u.version && (u.state === 'preparing' || u.state === 'failed' || (u.state === 'ready' && S.updLater !== u.version));
+    // a download in progress shows too (with its percentage), so a found update never looks like nothing happened
+    const dl = u && u.dl && !(u.version && u.state === 'preparing') ? u.dl : null;
+    const show = dl || (u && u.version && (u.state === 'preparing' || u.state === 'failed' || (u.state === 'ready' && S.updLater !== u.version)));
     if (!show) {
       el.innerHTML = '';
       return;
     }
-    const busy = u.state === 'preparing';
-    const failed = u.state === 'failed';
-    const text = failed ? updErrText(u.error) : busy ? t('upd.preparing', { v: u.version }) : t(u.auto ? 'upd.readyAuto' : 'upd.ready', { v: u.version });
-    const fresh = !el.firstElementChild || el.firstElementChild.dataset.v !== `${u.version}:${u.state}`;
-    el.innerHTML = `<div class="updbar ${fresh ? 'in' : ''} ${failed ? 'bad' : ''}" data-v="${esc(`${u.version}:${u.state}`)}">
+    const busy = !!dl || u.state === 'preparing';
+    const failed = !dl && u.state === 'failed';
+    const key = dl ? `${dl.version}:dl` : `${u.version}:${u.state}`;
+    const text = dl ? t('upd.downloading', { v: dl.version, p: dl.pct }) : failed ? updErrText(u.error) : busy ? t('upd.preparing', { v: u.version }) : t(u.auto ? 'upd.readyAuto' : 'upd.ready', { v: u.version });
+    const fresh = !el.firstElementChild || el.firstElementChild.dataset.v !== key;
+    el.innerHTML = `<div class="updbar ${fresh ? 'in' : ''} ${failed ? 'bad' : ''}" data-v="${esc(key)}">
       <span class="ud">${busy ? '<i class="spin"></i>' : I.reset}</span><span class="ut">${esc(text)}</span>
+      ${dl ? `<span class="updprog"><i style="width:${Math.max(3, Math.min(100, Number(dl.pct) || 0))}%"></i></span>` : ''}
       ${busy ? '' : `<button class="btnx sm primary" data-act="upd-now">${esc(t(failed ? 'upd.retry' : 'upd.now'))}</button>
       ${failed ? '' : `<button class="btnx sm ghost" data-act="upd-news">${esc(t('new.btn'))}</button>`}
       <button class="btnx sm ghost" data-act="upd-later">${esc(t('upd.later'))}</button>`}</div>`;
@@ -2122,11 +2126,19 @@
         S.updLater = S.update && S.update.version;
         return renderUpdate();
       case 'upd-open': return api.openUpdates();
-      case 'upd-check':
-        S.update = await api.checkUpdate();
-        if (!S.update.version && !S.update.dl) toast(t(S.update.online ? 'upd.latest' : 'upd.none'));
-        else S.updLater = null;
+      case 'upd-check': {
+        // show that it is working: GitHub can take a few seconds to answer
+        if (S.checking) return;
+        S.checking = true;
+        render();
+        try {
+          S.update = await api.checkUpdate();
+          if (!S.update.version && !S.update.dl) toast(t(S.update.online ? 'upd.latest' : 'upd.none'));
+          else S.updLater = null;
+        } catch (_) { toast(t('upd.none')); }
+        S.checking = false;
         return render();
+      }
       case 'wel-replay': {
         S.greet = (await api.greet().catch(() => '')) || S.greet;
         S.sheet = null; S.welcomeStep = 0; S.welDir = 1; S.welAnim = -1;

@@ -1,4 +1,11 @@
-PADSHIFT 1.0.2 - WHAT'S NEW
+PADSHIFT 1.0.3 - WHAT'S NEW
+
+New in 1.0.3
+- "Check now" shows that it is checking, instead of just looking greyed out.
+- While a new version downloads, a bar at the top shows how far it is.
+
+-----------------------------------------------------------------------------
+EARLIER VERSIONS
 
 Fixed in 1.0.2
 - Updates now install properly: a small window shows while Padshift updates,
@@ -6,9 +13,6 @@ Fixed in 1.0.2
 - Files older versions had, like the separate Arabic START HERE, are now
   removed when updating.
 - Padshift could stay running in the background after you quit it. Fixed.
-
------------------------------------------------------------------------------
-EARLIER VERSIONS
 
 Fixed in 1.0.1
 - The support button at the top is easier to see, and clicking it now always

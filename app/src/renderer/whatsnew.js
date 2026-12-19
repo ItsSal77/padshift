@@ -1,6 +1,68 @@
 // Release notes shown once after an update, in the app's language (English when a language is missing).
 // Newest version first. Each version: { lang: [[heading, [item, ...]], ...] }.
 window.PADSHIFT_NOTES = {
+  '1.0.3': {
+    en: [
+      ["New in 1.0.3", [
+        "\"Check now\" shows that it is checking, instead of just looking greyed out.",
+        "While a new version downloads, a bar at the top shows how far it is.",
+      ]],
+    ],
+    ar: [
+      ["الجديد في 1.0.3", [
+        "زر \"افحص الآن\" يوضح أنه يبحث، بدل أن يبدو باهتًا فقط.",
+        "أثناء تنزيل إصدار جديد، يظهر شريط في الأعلى يوضح التقدم.",
+      ]],
+    ],
+    es: [
+      ["Novedades en 1.0.3", [
+        "\"Buscar ahora\" muestra que está buscando, en vez de solo verse gris.",
+        "Mientras se descarga una versión nueva, una barra arriba muestra el progreso.",
+      ]],
+    ],
+    pt: [
+      ["Novidades na 1.0.3", [
+        "\"Verificar agora\" mostra que está verificando, em vez de só ficar cinza.",
+        "Enquanto uma nova versão baixa, uma barra no topo mostra o progresso.",
+      ]],
+    ],
+    fr: [
+      ["Nouveau dans 1.0.3", [
+        "« Vérifier maintenant » montre qu’il cherche, au lieu d’avoir juste l’air grisé.",
+        "Pendant le téléchargement d’une nouvelle version, une barre en haut montre l’avancement.",
+      ]],
+    ],
+    de: [
+      ["Neu in 1.0.3", [
+        "„Jetzt prüfen“ zeigt jetzt, dass gesucht wird, statt nur ausgegraut zu wirken.",
+        "Während eine neue Version lädt, zeigt oben eine Leiste den Fortschritt.",
+      ]],
+    ],
+    ru: [
+      ["Новое в 1.0.3", [
+        "«Проверить сейчас» теперь показывает, что идёт проверка, а не просто выглядит серой.",
+        "Пока скачивается новая версия, полоса вверху показывает прогресс.",
+      ]],
+    ],
+    tr: [
+      ["1.0.3'te yeni", [
+        "\"Şimdi kontrol et\" artık sadece gri görünmek yerine kontrol ettiğini gösteriyor.",
+        "Yeni sürüm inerken üstteki bir çubuk ilerlemeyi gösteriyor.",
+      ]],
+    ],
+    zh: [
+      ["1.0.3 新内容", [
+        "“立即检查”现在会显示正在检查，而不只是变灰。",
+        "下载新版本时，顶部会显示进度条。",
+      ]],
+    ],
+    ja: [
+      ["1.0.3 の新機能", [
+        "「今すぐ確認」が、グレーに見えるだけでなく確認中であることを表示するようになりました。",
+        "新しいバージョンのダウンロード中は、上部のバーに進み具合が表示されます。",
+      ]],
+    ],
+  },
   '1.0.2': {
     en: [
       ["Fixed in 1.0.2", [

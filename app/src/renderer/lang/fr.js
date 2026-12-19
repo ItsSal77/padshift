@@ -246,7 +246,7 @@
   "upd.err.blocked": "Windows a empêché la mise à jour d’aboutir. Rien n’est cassé. Cliquez sur Réessayer. Si cela se reproduit, voir « Updates » dans START HERE.",
   "upd.err.write": "Padshift ne peut pas modifier son propre dossier (il est dans un emplacement protégé comme Program Files). Déplacez le dossier Padshift dans Documents ou sur le Bureau et réessayez.",
   "upd.title": "Mises à jour", "upd.help": "Vous pouvez aussi déposer un zip de Padshift dans Documents\\Padshift Updates.", "upd.auto": "Mettre à jour automatiquement", "upd.auto.help": "Les nouvelles versions s’installent toutes seules au prochain démarrage de Padshift. Vos manettes et réglages sont conservés.", "upd.readyAuto": "Padshift {v} est prêt. Il s’installera tout seul au prochain démarrage de Padshift.", "upd.downloading": "Téléchargement de Padshift {v}… {p}%", "upd.latest": "Vous avez la dernière version.",
-  "upd.open": "Ouvrir le dossier", "upd.check": "Vérifier maintenant", "upd.installing": "Mise à jour vers {v}… Padshift se rouvre tout seul dans quelques secondes.",
+  "upd.open": "Ouvrir le dossier", "upd.check": "Vérifier maintenant", "upd.checking": "Vérification…", "upd.installing": "Mise à jour vers {v}… Padshift se rouvre tout seul dans quelques secondes.",
   "wel.replay": "Visite de bienvenue", "wel.replay.help": "Revoir l’accueil et la courte visite.", "wel.replay.btn": "Revoir",
   "upd.badzip": "Ce zip de mise à jour est incomplet. Padshift n’a pas été modifié. Téléchargez-le à nouveau et déposez-le dans le dossier.",
   "wel.hi": "Bonjour, {name}.", "wel.hi.anon": "Bonjour !",

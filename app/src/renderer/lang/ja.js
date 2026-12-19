@@ -246,7 +246,7 @@
   "upd.err.blocked": "Windows によって更新が完了できませんでした。何も壊れていません。「再試行」を押してください。再び起きる場合は START HERE の「Updates」を参照してください。",
   "upd.err.write": "Padshift が自分のフォルダーを変更できません（Program Files などの保護された場所にあります）。Padshift フォルダーをドキュメントかデスクトップに移動してから再試行してください。",
   "upd.title": "アップデート", "upd.help": "Padshift の zip を ドキュメント\\Padshift Updates に置くこともできます。", "upd.auto": "自動で更新", "upd.auto.help": "新しいバージョンは次に Padshift を起動したときに自動でインストールされます。コントローラーと設定はそのまま残ります。", "upd.readyAuto": "Padshift {v} の準備ができました。次に Padshift を起動したときに自動でインストールされます。", "upd.downloading": "Padshift {v} をダウンロード中… {p}%", "upd.latest": "最新バージョンです。",
-  "upd.open": "フォルダーを開く", "upd.check": "今すぐ確認", "upd.installing": "{v} に更新しています… 数秒後に Padshift が自動で開きます。",
+  "upd.open": "フォルダーを開く", "upd.check": "今すぐ確認", "upd.checking": "確認中…", "upd.installing": "{v} に更新しています… 数秒後に Padshift が自動で開きます。",
   "wel.replay": "ようこそツアー", "wel.replay.help": "あいさつと短いツアーをもう一度見る。", "wel.replay.btn": "もう一度見る",
   "upd.badzip": "この更新用 zip は不完全です。Padshift は変更されていません。もう一度ダウンロードしてフォルダーに置いてください。",
   "wel.hi": "こんにちは、{name} さん。", "wel.hi.anon": "こんにちは！",
