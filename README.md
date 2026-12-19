@@ -7,7 +7,7 @@
 Use any controller in any PC game. Free, no ads, no account.</p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇ Download for Windows</b></a> ·
+  <a href="../../releases/latest"><b>⬇ Download for Windows</b></a> · Linux coming soon ·
   <a href="https://ko-fi.com/saleh77">☕ Buy me a coffee</a>
 </p>
 
@@ -52,6 +52,11 @@ It replaces DS4Windows, DSX and the old Xbox 360 tools with one app.
 Keep Padshift running in the tray (next to the clock) while you play.
 
 **Requirements:** Windows 10 or 11, 64-bit.
+
+| Platform | Status |
+|---|---|
+| Windows 10 / 11 (64-bit) | ✅ Available |
+| Linux | 🚧 Coming soon |
 
 ## Updates
 
