@@ -760,9 +760,8 @@ ipcMain.handle('art:model', (e, id) => {
   if (typeof id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(id)) return null;
   try {
     const dir = path.join(ART_DIR, '3d');
-    const glb = fs.readFileSync(path.join(dir, `${id}.glb`));
-    const tex = fs.readFileSync(path.join(dir, `${id}.jpg`));
-    return { glb, tex: `data:image/jpeg;base64,${tex.toString('base64')}` };
+    // the model carries its own textures inside the .glb
+    return { glb: fs.readFileSync(path.join(dir, `${id}.glb`)) };
   } catch (err) {
     return null;   // no model for this one: the 3D view builds one from the picture instead
   }

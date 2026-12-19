@@ -1,10 +1,12 @@
 // 3D controller view (optional, Settings > 3D controller view, or the 3D button on the card).
 // Loaded only when someone turns it on, so the normal view stays as light as before.
 //
-// Each controller has a real model, made in Blender from the same picture as the 2D view
-// (controllers/3d/<skin>.glb + .jpg): rounded body and grips, every button its own piece, sticks
-// on a pivot, triggers on a hinge. If a model is missing or can't load, the model is made here
-// instead: the picture's outline becomes a solid, rounded body, the picture itself is its face.
+// Each controller has a real, textured 3D model (controllers/3d/<skin>.glb, see CREDITS in
+// THIRD-PARTY-NOTICES). Buttons that are their own piece light up and press down; buttons that
+// are only painted on the model have a thin "glow skin" over them (material "hl") that stays
+// invisible until that button is pressed. Sticks tilt on a pivot, triggers swing on a hinge.
+// If a model is missing or can't load, the model is made here instead: the picture's outline
+// becomes a solid, rounded body, the picture itself is its face.
 // Controllers with a gyro (DualSense, DualShock 4, Switch Pro...) turn with your hands: the core
 // fuses gyro + accelerometer into an orientation ("q" in the live state). Others can be turned
 // with the mouse. Nothing here talks to the controller; it only draws.
@@ -14,21 +16,18 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 const TEX = 1024;                 // longest side of the face picture, in pixels
 const kits = new Map();           // skin id -> Promise<kit> (the slow part, done once per picture)
-const models = new Map();         // skin id -> Promise<{ scene, img, aspect } | null> (Blender models)
+const models = new Map();         // skin id -> Promise<{ scene } | null> (3D models)
 
-// a skin's Blender model: the main process reads the files, three.js reads the model
+// a skin's 3D model: the main process reads the file, three.js reads the model
 function modelFor(id, load) {
   if (!models.has(id)) {
     const p = (async () => {
       const r = await load(id);
-      if (!r || !r.glb || !r.tex) return null;
+      if (!r || !r.glb) return null;
       const u8 = r.glb instanceof Uint8Array ? r.glb : new Uint8Array(r.glb);
       const buf = u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
       const gltf = await new GLTFLoader().parseAsync(buf, '');
-      const img = new Image();
-      img.src = r.tex;
-      await img.decode();
-      return { scene: gltf.scene, img, aspect: img.naturalHeight / img.naturalWidth };
+      return { scene: gltf.scene };
     })();
     p.catch(() => models.delete(id));
     models.set(id, p);
@@ -471,9 +470,9 @@ export function create(opts = {}) {
     if (model) {
       pivot.remove(model);
       // a Blender model's shapes stay with the cached model (only this view's copies are freed)
-      const shared = !!mdl;
-      model.traverse((o) => { if (o.geometry && !shared) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); });
+      // a 3D model's shapes and pictures stay with the cached model (only this view's copies are freed)
       if (mdl) for (const t of mdl.own) t.dispose();
+      else model.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); });
     }
     model = null;
     mdl = null;
@@ -491,11 +490,11 @@ export function create(opts = {}) {
         pm.dispose();
       }
       scene.environment = envTex;
-      scene.environmentIntensity = 0.22;
+      scene.environmentIntensity = 0.6;
       renderer.toneMapping = THREE.NeutralToneMapping;
-      hemi.intensity = 0.75;
-      key.intensity = 2.2;
-      rim.intensity = 1.2;
+      hemi.intensity = 1.0;
+      key.intensity = 2.4;
+      rim.intensity = 1.4;
     } else {
       scene.environment = null;
       renderer.toneMapping = THREE.NoToneMapping;
@@ -505,30 +504,27 @@ export function create(opts = {}) {
     }
   }
 
-  // ---------------------------------------------------------------- the Blender model
+  // ---------------------------------------------------------------- the 3D model
+  const mats = (o) => { const l = []; o.traverse((x) => { if (x.isMesh) l.push(...[].concat(x.material)); }); return l; };
   function buildModel(m) {
     clearModel();
     lookFor(true);
     const own = [];
-    const tex = new THREE.Texture(m.img);
-    tex.flipY = false;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    tex.needsUpdate = true;
-    own.push(tex);
-    // the sides and underside: a soft copy of the picture (no small details smeared down them)
-    const sc = document.createElement('canvas');
-    sc.width = 512;
-    sc.height = Math.max(8, Math.round(512 * m.aspect));
-    const sx = sc.getContext('2d');
-    sx.filter = 'blur(5px)';
-    sx.drawImage(m.img, 0, 0, sc.width, sc.height);
-    const soft = new THREE.CanvasTexture(sc);
-    soft.flipY = false;
-    soft.colorSpace = THREE.SRGBColorSpace;
-    own.push(soft);
-
+    // the model may come in any size: make it 2 units wide, centred, resting on y = 0 at its middle
     const root = m.scene.clone(true);
+    const wrap = new THREE.Group();
+    wrap.add(root);
+    root.updateMatrixWorld(true);
+    let box = new THREE.Box3().setFromObject(root);
+    const sc = 2 / Math.max(1e-6, box.max.x - box.min.x);
+    root.scale.multiplyScalar(sc);
+    root.updateMatrixWorld(true);
+    box = new THREE.Box3().setFromObject(root);
+    const mid = box.getCenter(new THREE.Vector3());
+    root.position.sub(mid);
+    wrap.updateMatrixWorld(true);
+    const aspect = (box.max.z - box.min.z) / (box.max.x - box.min.x);
+
     const parts = new Map();
     const partOf = (o) => {
       for (let n = o; n && n !== root; n = n.parent) {
@@ -538,68 +534,91 @@ export function create(opts = {}) {
     };
     root.traverse((o) => {
       if (!o.isMesh) return;
-      const mat = o.material.clone();
-      const kind = o.material.name;
-      if (kind === 'face' || kind === 'part' || kind === 'trig' || kind === 'led') mat.map = tex;
-      else if (kind === 'under') mat.map = soft;
-      mat.emissive = new THREE.Color(0x000000);
-      mat.side = THREE.FrontSide;
-      o.material = mat;
       const name = partOf(o);
+      const src = [].concat(o.material);
+      const isHl = src.length === 1 && src[0].name === 'hl';
+      if (isHl) {
+        // glow skin over a painted button: nothing to see until it lights up
+        const g = new THREE.MeshBasicMaterial({ color: colours.accent, transparent: true, opacity: 0, depthWrite: false,
+          blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+        own.push(g);
+        o.material = g;
+        o.renderOrder = 3;
+      } else {
+        const cl = src.map((mt) => {
+          const c = mt.clone();
+          own.push(c);
+          c.side = THREE.FrontSide;
+          // see-through bits (speaker holes...) are cut out instead of blended: no sorting trouble
+          if (c.transparent) { c.transparent = false; c.alphaTest = 0.5; c.depthWrite = true; }
+          // what the button shows when it isn't lit (its own glow texture, if it has one)
+          c.userData.rest = { c: c.emissiveMap ? c.emissive.clone() : new THREE.Color(0x000000), i: c.emissiveMap ? c.emissiveIntensity : 0, base: c.color.clone() };
+          if (name && !c.emissiveMap) { c.emissive = new THREE.Color(0x000000); c.emissiveIntensity = 0; }
+          return c;
+        });
+        o.material = Array.isArray(o.material) ? cl : cl[0];
+      }
       if (!name || name === 'ls' || name === 'rs') return;
-      if (!parts.has(name)) parts.set(name, { mats: [], meshes: [] });
+      if (!parts.has(name)) parts.set(name, { mats: [], glow: [], meshes: [] });
       const p = parts.get(name);
-      p.mats.push(mat);
-      p.meshes.push({ o, y: o.position.y });
+      if (isHl) p.glow.push(o.material);
+      else {
+        p.mats.push(...[].concat(o.material));
+        // a pressed button sinks 0.012 (in view units), whatever scale the file uses
+        const ws = o.parent.getWorldScale(new THREE.Vector3()).y || 1;
+        p.meshes.push({ o, y: o.position.y, dip: 0.012 / ws });
+      }
     });
-    // hinges (triggers + bumpers) and stick pivots
+    // hinges (triggers + bumpers that are their own piece) and stick pivots
     const hinge = {};
     for (const n of ['lt', 'rt', 'lb', 'rb']) {
       const h = root.getObjectByName(`part_${n}`);
-      if (h) hinge[n] = { o: h, q: h.quaternion.clone(), v: 0 };
+      const p = parts.get(n);
+      if (h && !h.isMesh && p && p.mats.length) hinge[n] = { o: h, q: h.quaternion.clone() };
     }
     for (const st of ['ls', 'rs']) {
       const g = root.getObjectByName(`part_${st}`);
       const cap = g && g.getObjectByName(`${st}_cap`);
       if (!g || !cap) continue;
-      cap.material.emissive = new THREE.Color(0x000000);
-      stickObj[st] = { g, cap, top: cap.material, lx: 9, ly: 9, on: false, q: g.quaternion.clone() };
+      const tops = mats(cap);
+      for (const t of tops) { t.emissiveMap = null; t.emissive = new THREE.Color(0x000000); t.emissiveIntensity = 0; t.needsUpdate = true; }
+      const ws = g.getWorldScale(new THREE.Vector3()).y || 1;
+      stickObj[st] = { g, cap, tops, dip: 0.012 / ws, lx: 9, ly: 9, on: false, q: g.quaternion.clone() };
     }
     // touchpad fingers: two small lights that slide over the pad
     let tp = null;
     const tpp = parts.get('touchpad');
-    if (tpp) {
-      const box = new THREE.Box3();
-      for (const { o } of tpp.meshes) {
-        o.geometry.computeBoundingBox();
-        box.union(o.geometry.boundingBox);
-      }
-      const r = Math.min(box.max.x - box.min.x, box.max.z - box.min.z) * 0.09;
+    if (tpp && tpp.meshes.length) {
+      const tb = new THREE.Box3();
+      for (const { o } of tpp.meshes) tb.union(new THREE.Box3().setFromObject(o));
+      const r = Math.min(tb.max.x - tb.min.x, tb.max.z - tb.min.z) * 0.09;
       const fg = new THREE.CircleGeometry(r, 28);
       fg.rotateX(-Math.PI / 2);
       own.push(fg);
       const dots = [0, 1].map(() => {
         const fm = new THREE.MeshBasicMaterial({ color: colours.accent, transparent: true, opacity: 0.92, depthWrite: false, toneMapped: false });
+        own.push(fm);
         const d = new THREE.Mesh(fg, fm);
         d.visible = false;
-        d.renderOrder = 2;
-        root.add(d);
+        d.renderOrder = 4;
+        wrap.add(d);
         return d;
       });
-      tp = { box, r, dots };
+      tp = { box: tb, r, dots };
     }
-    mdl = { root, parts, hinge, tp, aspect: m.aspect, own };
-    model = root;
+    mdl = { root: wrap, parts, hinge, tp, aspect, own };
+    model = wrap;
     pivot.add(model);
-    blob.scale.set(2.6, m.aspect * 2 * 1.45, 1);
-    blob.position.y = -0.66;
+    blob.scale.set(2.6, aspect * 2 * 1.45, 1);
+    blob.position.y = box.min.y - mid.y - 0.06;
     faceDirty = true;
     fit();
     need = true;
   }
 
   // buttons light up (pressed: accent colour and a little lower; pointed at: highlight colour),
-  // triggers and bumpers move on their hinges, the lightbar shows the controller's colour
+  // painted buttons glow through their skin, triggers and bumpers move on their hinges,
+  // the lightbar shows the controller's colour
   function paintModel() {
     const bits = live.bits >>> 0;
     const hl = new Set(live.hl);
@@ -616,21 +635,35 @@ export function create(opts = {}) {
           mt.emissive.set(live.led ? `rgb(${live.led.join(',')})` : '#000000');
           mt.emissiveIntensity = live.led ? 1.3 : 0;
         }
+        for (const g of p.glow) {
+          if (live.led) g.color.setRGB(live.led[0] / 255, live.led[1] / 255, live.led[2] / 255, THREE.SRGBColorSpace);
+          g.opacity = live.led ? 0.95 : 0;
+        }
         continue;
       }
       if (!lit && hl.has(name)) { lit = 0.6; colour = colours.hl; }
+      const tint = new THREE.Color(colour);
       for (const mt of p.mats) {
-        mt.emissive.set(lit ? colour : '#000000');
-        mt.emissiveIntensity = lit ? 0.6 * lit : 0;
+        const rest = mt.userData.rest;
+        // light buttons take the colour, dark ones glow with it
+        mt.color.copy(rest.base);
+        if (lit) mt.color.lerp(tint, 0.85 * Math.min(1, lit));
+        if (lit) mt.emissive.set(colour);
+        else mt.emissive.copy(rest.c);
+        mt.emissiveIntensity = lit ? 0.45 * lit : rest.i;
       }
-      if (name !== 'touchpad' && !mdl.hinge[name]) for (const mm of p.meshes) mm.o.position.y = mm.y - (down ? 0.012 : 0);
+      for (const g of p.glow) {
+        g.color.set(colour);
+        g.opacity = lit ? Math.min(1, 0.95 * lit) : 0;
+      }
+      if (name !== 'touchpad' && !mdl.hinge[name]) for (const mm of p.meshes) mm.o.position.y = mm.y - (down ? mm.dip : 0);
     }
     for (const [n, h] of Object.entries(mdl.hinge)) {
       // triggers swing with how far they're pulled, bumpers dip when pressed
       const v = n === 'lt' || n === 'rt'
         ? Math.max(0, Math.min(1, live.a[n === 'lt' ? 4 : 5] || 0))
         : ((bits >>> BTN.indexOf(n)) & 1);
-      const ang = (n === 'lt' || n === 'rt' ? -0.42 : -0.12) * v;
+      const ang = (n === 'lt' || n === 'rt' ? -0.32 : -0.1) * v;
       h.o.quaternion.copy(h.q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), ang));
     }
     if (mdl.tp) {
@@ -905,16 +938,19 @@ export function create(opts = {}) {
       if (Math.abs(x - o.lx) > 0.003 || Math.abs(y - o.ly) > 0.003) {
         o.lx = x; o.ly = y;
         need = true;
-        const max = 0.42;
+        const max = mdl ? 0.3 : 0.42;
         if (o.q) o.g.quaternion.copy(o.q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(y * max, 0, -x * max)));
         else o.g.rotation.set(y * max, 0, -x * max);
       }
       const on = ((live.bits >>> (st === 'ls' ? 7 : 8)) & 1) === 1 || live.hl.includes(st);
       if (on !== o.on) {
         o.on = on;
-        o.top.emissive.set(on ? colours.accent : '#000000');
-        o.top.emissiveIntensity = on ? 0.55 : 0;
-        o.cap.position.y += on ? -0.012 : 0.012;
+        for (const t of o.tops || [o.top]) {
+          t.emissive.set(on ? colours.accent : '#000000');
+          t.emissiveIntensity = on ? 0.55 : 0;
+        }
+        const d = o.dip || 0.012;
+        o.cap.position.y += on ? -d : d;
         need = true;
       }
     }
@@ -1073,7 +1109,7 @@ export function create(opts = {}) {
     setColours(c) {
       colours = { ...colours, ...c };
       faceDirty = true;
-      for (const o of Object.values(stickObj)) if (o.on) o.top.emissive.set(colours.accent);
+      for (const o of Object.values(stickObj)) if (o.on) for (const t of o.tops || [o.top]) t.emissive.set(colours.accent);
       kick();
     },
     partAt,
