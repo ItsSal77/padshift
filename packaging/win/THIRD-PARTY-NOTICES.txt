@@ -59,7 +59,7 @@ Controller pictures (resources/app.asar: src/renderer/controllers/*.svg)
     PS3 (DualShock 3): "Gamepad Sony DualShock 3" by NPCxBot,
         https://sketchfab.com/3d-models/a7c82b41d2524ffeba28798b357daebd
         Also recoloured from red to black.
-    Xbox One: "Xbox One Controller" by tive-o,
+    Xbox One / Series: "Xbox One Controller" by tive-o,
         https://sketchfab.com/3d-models/3b6e6d2bb187444ea66c27708cf861de
         Also: texture cleaned (dirt, scratches and green tint removed).
     PS5 (DualSense): DualSense model, CC BY 4.0. [AUTHOR + LINK TO BE ADDED]
@@ -67,7 +67,6 @@ Controller pictures (resources/app.asar: src/renderer/controllers/*.svg)
         [AUTHOR + LINK TO BE ADDED]
     Xbox 360: Xbox 360 controller game asset, CC BY 4.0. [AUTHOR + LINK TO BE ADDED]
     Switch Pro: made with Meshy AI. [CREATOR + LICENCE TO BE CONFIRMED]
-    Xbox Series X|S: made for Padshift.
 
 Fonts: Instrument Sans, Instrument Serif, IBM Plex Sans Arabic, DM Mono
     SIL Open Font Licence 1.1  (LICENSES/font-*.txt)

@@ -70,11 +70,12 @@
     ['neutral', '#141414', '#d4d4d8'], ['light', '#eef1f6', '#3563e9'],
   ];
   const vp = (d) => `${(d.vid || 0).toString(16).padStart(4, '0')}:${(d.pid || 0).toString(16).padStart(4, '0')}`;
+  const XSERIES = ['045e:0b12', '045e:0b13', '045e:0b20', '045e:0b21', '045e:0b22'];   // Xbox Series X|S (USB, Bluetooth)
 
   function modelName(d) {
     if (!d) return '';
     if (d.type === 'ps5') return t(d.edge ? 'model.ps5edge' : 'model.ps5');
-    if (d.type === 'xboxone' && Art.pick(d).skin === 'xboxseries') return t('model.xboxseries');
+    if (d.type === 'xboxone' && XSERIES.includes(vp(d))) return t('model.xboxseries');
     const k = `model.${d.type}`;
     const s = t(k);
     return s === k ? (d.name || t('model.generic')) : s;
@@ -180,6 +181,7 @@
     }
     // 0.5.3: Xbox One and Xbox Series are one choice (games got the same virtual controller from both)
     if (c.ui.target === 'xboxone') c.ui.target = 'xboxseries';
+    if (c.ui.skin === 'xboxone') c.ui.skin = 'xboxseries';
     return c;
   }
 
@@ -529,6 +531,7 @@
     let h = `<div class="menu small" data-menu="skin"><div class="mh">${esc(t('skin.title'))}</div>
       <button class="mi ${!c.ui.skin ? 'on' : ''}" data-act="skin" data-v="">${Art.img(auto.skin)}<span class="mt"><b>${esc(t('skin.auto'))}</b><small>${esc(Art.skin(auto.skin).name)}</small></span></button>`;
     for (const id of Art.skins()) {
+      if (Art.skin(id).hidden) continue;   // Xbox One shares the Xbox One / Series picture
       h += `<button class="mi ${c.ui.skin === id ? 'on' : ''}" data-act="skin" data-v="${id}">${Art.img(id)}<span class="mt"><b>${esc(Art.skin(id).name)}</b></span></button>`;
     }
     return h + '</div>';
@@ -546,7 +549,7 @@
   }
 
   // ------------------------------------------------------------------ 3D view (optional; loaded the first time it's turned on)
-  const V3 = { mod: null, view: null, failed: false, busy: null };
+  const V3 = { mod: null, view: null, failed: false, busy: null, lost: [] };
   function use3d() { return !!S.settings.view3d && !V3.failed; }
   function v3Colours() { return { accent: cssVar('--accent'), glow: cssVar('--glow'), hl: cssVar('--hl') }; }
   function off3d(failed) {
@@ -561,22 +564,35 @@
       renderWork();
     }
   }
+  // the graphics driver dropped the 3D view: build it again; give up only if it keeps happening
+  function lost3d() {
+    const now = Date.now();
+    V3.lost = V3.lost.filter((x) => now - x < 60000);
+    V3.lost.push(now);
+    if (V3.lost.length >= 3) return off3d(true);
+    off3d();
+    setTimeout(() => { if (use3d() && !V3.view) renderWork(); }, 400);
+    return undefined;
+  }
   function ensure3d() {
     if (V3.view) return Promise.resolve(V3.view);
     if (!V3.busy) {
-      V3.busy = (async () => {
+      // (cleared once it has settled: when view3d.js is already loaded this runs without waiting,
+      // and a "finally" inside would clear it before it was even set)
+      const p = (async () => {
         try {
           V3.mod = V3.mod || (await import('./view3d.js'));
-          V3.view = V3.mod.create({ onLost: () => off3d(true), loadModel: (id) => api.artModel(id) });
-          V3.view.setColours(v3Colours());
-          return V3.view;
+          const v = V3.mod.create({ onLost: () => { if (V3.view === v) lost3d(); }, loadModel: (id) => api.artModel((Art.skin(id) || {}).model3d || id) });
+          V3.view = v;
+          v.setColours(v3Colours());
+          return v;
         } catch (e) {
           off3d(true);
           return null;
-        } finally {
-          V3.busy = null;
         }
       })();
+      V3.busy = p;
+      p.finally(() => { if (V3.busy === p) V3.busy = null; });
     }
     return V3.busy;
   }
@@ -588,7 +604,7 @@
     }
     const put = (v) => {
       const sl = $('#slot-in');
-      if (!v || !sl || S.selected !== key || !use3d()) return;
+      if (!v || v !== V3.view || !sl || S.selected !== key || !use3d()) return;
       if (v.host.parentNode !== sl) {
         sl.appendChild(v.host);
         v.redraw();
@@ -602,7 +618,12 @@
         v.host.classList.add('shown');
         if (PADS.in === pin) pin.host.classList.add('under3d');
         applyHover();
-      }, () => off3d(true));
+      }, () => {
+        // this one controller couldn't be shown in 3D: its flat picture stays, 3D stays on for the others
+        if (V3.view !== v || v.skin !== skin) return;
+        v.host.classList.remove('shown');
+        if (PADS.in === pin) pin.host.classList.remove('under3d');
+      });
     };
     if (V3.view) put(V3.view);
     else ensure3d().then(put);
@@ -708,7 +729,6 @@
   }
 
   function viewSwitch(d) {
-    if (V3.failed) return '';
     const on = use3d();
     const gyro = !!(d && d.caps && d.caps.gyro);
     return `<div class="viewsw">
@@ -1774,7 +1794,7 @@
       const id = el.dataset.toggle;
       Sfx.play(el.classList.contains('on') ? 'toggle-off' : 'toggle-on');
       if (id === 'hide') return setHide(!el.classList.contains('on'));
-      if (id === 's.view3d') V3.failed = false;
+      if (id === 's.view3d') { V3.failed = false; V3.lost = []; }
       if (id.startsWith('s.')) return saveSetting({ [id.slice(2)]: !S.settings[id.slice(2)] });
       if (id === 'tr.link') {
         c.ui.trig.link = !c.ui.trig.link;
@@ -1849,8 +1869,16 @@
       case 'win-max': return api.win('max');
       case 'win-close': return api.win('close');
       case 'view3d':
+        if (V3.failed && S.settings.view3d) {
+          // 3D is on but couldn't start: pressing 3D tries again (graphics may work now)
+          V3.failed = false;
+          V3.lost = [];
+          Sfx.play('toggle-on');
+          return renderWork();
+        }
         Sfx.play(S.settings.view3d ? 'toggle-off' : 'toggle-on');
         V3.failed = false;          // asked again: try again (graphics may work now)
+        V3.lost = [];
         return saveSetting({ view3d: !S.settings.view3d });
       case 'recenter3d':
         if (V3.view) V3.view.recenter();

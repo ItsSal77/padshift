@@ -1037,7 +1037,9 @@ export function create(opts = {}) {
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('dblclick', () => recenter());
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (opts.onLost) opts.onLost(); });
+  // the driver dropped the 3D view (sleep, driver update, GPU reset). dispose() closes its own context
+  // on purpose: that is not a lost one
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!disposed && opts.onLost) opts.onLost(); });
 
   function recenter() {
     yawSet = false;

@@ -1,14 +1,23 @@
-PADSHIFT 0.5.3 - WHAT'S NEW
+PADSHIFT 0.5.4 - WHAT'S NEW
 
-Simpler choices
-- "Xbox One" and "Xbox Series" are now one choice: "Xbox One / Series". Games
-  got the same controller from both, so you no longer have to wonder which to
-  pick. If you had chosen Xbox One before, it moves over by itself.
-- Your Xbox Series controller still shows as itself (with its Share button).
+Fixed
+- The 3D button could disappear, with a message about graphics, after turning
+  3D off and on or changing the picture. It now always stays, and 3D keeps
+  working when you switch pictures.
+- If Windows or the graphics driver drops the 3D view (after sleep or a driver
+  update), Padshift quietly builds it again. If 3D really can't run, you see
+  the flat picture and can press 3D to try again.
+
+Simpler choices (0.5.3 and 0.5.4)
+- Xbox One and Xbox Series are one choice everywhere: "Xbox One / Series", both
+  in "Games see" and in "Change picture". Games got the same controller from
+  both. Earlier choices move over by themselves.
+- Your controller's name still says which one it is (Xbox One or Xbox Series
+  X|S), and the Series' Share button still works.
 
 3D view (new in 0.5.2; Settings -> 3D, or the "3D" button on your controller)
 - Realistic 3D models for every controller: PS5 DualSense, PS4 DualShock 4,
-  PS3 DualShock 3, Xbox One, Xbox Series X|S, Xbox 360 and Switch Pro.
+  PS3 DualShock 3, Xbox One / Series, Xbox 360 and Switch Pro.
 - Every button lights up in your colour when you press it: face buttons, D-pad,
   PS / Xbox / Home button, Select/Start (Create/Options, View/Menu), bumpers and
   the PS4/PS5 touchpad. Your finger shows on the touchpad.

@@ -29,7 +29,8 @@
   },
   "xboxseries": {
    "file": "xboxseries.svg",
-   "name": "Xbox Series X|S",
+   "name": "Xbox One / Series",
+   "model3d": "xboxone",
    "family": "xbox",
    "layout": "asymmetric",
    "labels": "xboxseries",
@@ -38,6 +39,7 @@
   "xboxone": {
    "file": "xboxone.svg",
    "name": "Xbox One",
+   "hidden": true,
    "family": "xbox",
    "layout": "asymmetric",
    "labels": "xboxone",
@@ -209,7 +211,7 @@
    ]
   },
   {
-   "skin": "xboxone",
+   "skin": "xboxseries",
    "vidpid": [
     "045e:02d1",
     "045e:02dd",
@@ -289,7 +291,7 @@
    "url": "https://sketchfab.com/3d-models/a7c82b41d2524ffeba28798b357daebd"
   },
   "xboxone": {
-   "name": "\"Xbox One Controller\" by tive-o, texture cleaned",
+   "name": "\"Xbox One Controller\" by tive-o, texture cleaned (Xbox One / Series)",
    "license": "CC BY 4.0",
    "url": "https://sketchfab.com/3d-models/3b6e6d2bb187444ea66c27708cf861de"
   },
