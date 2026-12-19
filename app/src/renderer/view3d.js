@@ -404,6 +404,9 @@ function blobTexture() {
 const BTN = ['south', 'east', 'west', 'north', 'back', 'guide', 'start', 'ls', 'rs', 'lb', 'rb', 'up', 'down', 'left', 'right',
   'misc1', 'rp1', 'lp1', 'rp2', 'lp2', 'touchpad'];
 const ease = (t) => 1 - (1 - t) ** 3;
+// "part_south", "part_lt_mesh", and the pieces the loader makes of a button with several
+// materials ("part_south_1", "part_south_2") all mean the same button
+const partName = (nm) => nm.slice(5).replace(/_\d+$/, '').replace(/_mesh$/, '');
 
 // ------------------------------------------------------------------ the view
 export function create(opts = {}) {
@@ -528,7 +531,7 @@ export function create(opts = {}) {
     const parts = new Map();
     const partOf = (o) => {
       for (let n = o; n && n !== root; n = n.parent) {
-        if (n.name && n.name.startsWith('part_')) return n.name.slice(5).replace(/_mesh$/, '');
+        if (n.name && n.name.startsWith('part_')) return partName(n.name);
       }
       return null;
     };
@@ -986,7 +989,7 @@ export function create(opts = {}) {
     if (mdl) {
       for (; o && o !== model; o = o.parent) {
         if (o.name && o.name.startsWith('part_')) {
-          const n = o.name.slice(5).replace(/_mesh$/, '');
+          const n = partName(o.name);
           return n === 'lightbar' ? null : n;
         }
       }

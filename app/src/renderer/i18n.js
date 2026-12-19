@@ -222,6 +222,7 @@
     'about.body': 'Padshift reads controllers with SDL, makes virtual controllers with VIIPER and usbip-win2, and hides controllers with HidHide. All of them are free and open source.',
     'about.art': 'Controller pictures:',
     'about.db': 'Controller layouts: SDL_GameControllerDB (zlib).',
+    'about.models': '3D models (more in THIRD-PARTY-NOTICES.txt):',
 
     'wel.skip': 'Skip', 'wel.next': 'Next', 'wel.back': 'Back', 'wel.done': 'Start',
     'wel.1.title': 'Hi. Pick your language.',
@@ -501,6 +502,7 @@
     'about.body': 'يقرأ Padshift أيادي التحكم بمكتبة SDL، ويصنع الأيادي الافتراضية بـ VIIPER و usbip-win2، ويخفي الأيادي بـ HidHide. كلها مجانية ومفتوحة المصدر.',
     'about.art': 'صور أيادي التحكم:',
     'about.db': 'ترتيبات الأزرار: SDL_GameControllerDB (zlib).',
+    'about.models': 'المجسمات ثلاثية الأبعاد (التفاصيل في THIRD-PARTY-NOTICES.txt):',
 
     'wel.skip': 'تخطَّ', 'wel.next': 'التالي', 'wel.back': 'رجوع', 'wel.done': 'ابدأ',
     'wel.1.title': 'أهلًا. اختر لغتك.',

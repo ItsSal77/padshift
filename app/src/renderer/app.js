@@ -1141,6 +1141,7 @@
     };
     const winOnly = S.platform === 'win32' || S.demo;
     const credits = Object.values((Art.manifest && Art.manifest.credits) || {});
+    const models3d = Object.values((Art.manifest && Art.manifest.credits3d) || {});
     putSheet('settings', 'card', `
       <div class="sheet-h"><h1>${esc(t('set.title'))}</h1><button class="tb-btn" data-act="close-sheet">${I.close}</button></div>
       <div class="group"><h2>${esc(t('set.pnp'))}</h2><div class="stack">
@@ -1184,6 +1185,7 @@
         <div class="row"><div class="lbl"><span>${esc(t('wel.replay'))}</span><small>${esc(t('wel.replay.help'))}</small></div><button class="btnx sm" data-act="wel-replay">${esc(t('wel.replay.btn'))}</button></div>
         <p class="muted">${esc(t('about.body'))}</p>
         <p class="muted">${esc(t('about.art'))} ${credits.map((c) => `${esc(c.name)} (${esc(c.license)})`).join(' · ')}. ${esc(t('about.db'))}</p>
+        ${models3d.length ? `<p class="muted">${esc(t('about.models'))} ${models3d.map((c) => `${esc(c.name)} (${esc(c.license)})`).join(' · ')}.</p>` : ''}
       </div></div>
     `);
   }

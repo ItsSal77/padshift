@@ -1,0 +1,16 @@
+PADSHIFT 0.5.2 - WHAT'S NEW
+
+3D view (Settings -> 3D, or the "3D" button on your controller's picture)
+- Realistic 3D models for every controller: PS5 DualSense, PS4 DualShock 4,
+  PS3 DualShock 3, Xbox One, Xbox Series X|S, Xbox 360 and Switch Pro.
+- Every button lights up in your colour when you press it: face buttons, D-pad,
+  PS / Xbox / Home button, Select/Start (Create/Options, View/Menu), bumpers and
+  the PS4/PS5 touchpad. Your finger shows on the touchpad.
+- Sticks tilt and click, triggers and bumpers move, the DualSense lightbar shows
+  its real colour.
+- Click any button on the 3D model to change what it does, same as before.
+- If your PC can't show 3D, Padshift goes back to the flat pictures on its own.
+
+Everything else (remapping, dead zones, speed, light, vibration, adaptive
+triggers, hiding controllers, the tour, English/Arabic, themes) works exactly
+as in 0.5.1. Your settings are kept.

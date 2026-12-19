@@ -1,0 +1,12 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The 3D controller models listed in THIRD-PARTY-NOTICES.txt are used under this
+licence. Full legal text:
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+In short: you may share and adapt the material for any purpose, even
+commercially, as long as you give appropriate credit, provide a link to the
+licence, and indicate if changes were made. No warranties are given.
+
+Credits and the changes Padshift made are listed in THIRD-PARTY-NOTICES.txt
+under "3D controller models".

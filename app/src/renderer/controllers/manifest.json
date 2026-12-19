@@ -286,5 +286,37 @@
    "license": "MPL-2.0",
    "url": "https://github.com/frolovlife/gamepadviewer-skins"
   }
+ },
+ "credits3d": {
+  "ps3": {
+   "name": "\"Gamepad Sony DualShock 3\" by NPCxBot, recoloured",
+   "license": "CC BY 4.0",
+   "url": "https://sketchfab.com/3d-models/a7c82b41d2524ffeba28798b357daebd"
+  },
+  "xboxone": {
+   "name": "\"Xbox One Controller\" by tive-o, texture cleaned",
+   "license": "CC BY 4.0",
+   "url": "https://sketchfab.com/3d-models/3b6e6d2bb187444ea66c27708cf861de"
+  },
+  "ps5": {
+   "name": "DualSense model",
+   "license": "CC BY 4.0",
+   "url": ""
+  },
+  "ps4": {
+   "name": "DualShock 4 model",
+   "license": "CC BY 4.0",
+   "url": ""
+  },
+  "xbox360": {
+   "name": "Xbox 360 model",
+   "license": "CC BY 4.0",
+   "url": ""
+  },
+  "switchpro": {
+   "name": "Switch Pro model made with Meshy AI",
+   "license": "CC BY 4.0",
+   "url": ""
+  }
  }
 }

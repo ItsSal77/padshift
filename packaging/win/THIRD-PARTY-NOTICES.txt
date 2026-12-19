@@ -1,0 +1,100 @@
+PADSHIFT - THIRD-PARTY NOTICES
+
+Padshift is built on these free and open-source projects. Their licence texts
+are in the LICENSES folder.
+
+Shipped with Padshift
+---------------------
+SDL 3.4.22  (reads every controller; built into padshift-core.exe)
+    https://github.com/libsdl-org/SDL  -  zlib licence  (LICENSES/SDL3-LICENSE.txt)
+
+cJSON  (JSON in padshift-core.exe)
+    https://github.com/DaveGamble/cJSON  -  MIT licence  (LICENSES/cJSON-LICENSE.txt)
+
+VIIPER v0.10.1, commit 3a8f0d4  (resources/bin/viiper.exe: creates the virtual
+controllers)
+    https://github.com/Alia5/VIIPER  -  GNU GPL v3  (LICENSES/VIIPER-LICENSE.txt)
+    Unmodified. Built from the exact source in LICENSES/VIIPER-source-3a8f0d4.zip;
+    the only added file is internal/install/bundle/licenses.txt (the licence list
+    of its Go dependencies, LICENSES/VIIPER-THIRD-PARTY-LICENSES.txt), which the
+    project normally generates at build time.
+    Build: CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -tags release -trimpath ./cmd/viiper
+
+Electron 45 / Chromium / Node.js  (the app window)
+    https://www.electronjs.org  -  MIT licence; Chromium's licences are in
+    LICENSES.chromium.html next to Padshift.exe.
+
+three.js r170  (resources/app.asar: src/renderer/vendor/three.module.min.js;
+draws the optional 3D controller view)
+    https://github.com/mrdoob/three.js  -  MIT licence  (LICENSES/threejs-LICENSE.txt)
+    Unmodified copy of build/three.module.min.js from the npm package three@0.170.0,
+    plus its add-ons GLTFLoader.js, RoomEnvironment.js and BufferGeometryUtils.js
+    (examples/jsm, same package, same licence).
+
+SDL_GameControllerDB  (resources/bin/gamecontrollerdb.txt: button layouts for
+thousands of third-party and older controllers)
+    https://github.com/mdqinc/SDL_GameControllerDB  -  zlib licence
+    (LICENSES/SDL_GameControllerDB-LICENSE.txt)
+
+Controller pictures (resources/app.asar: src/renderer/controllers/*.svg)
+    PS5, PS4, Xbox 360, Xbox One, Xbox Series and Switch Pro pictures:
+    Gamepad Asset Pack by AL2009man, https://github.com/AL2009man/Gamepad-Asset-Pack
+    MIT licence, Copyright (c) 2024 Al. Lopez
+    (LICENSES/art-AL2009man-Gamepad-Asset-Pack-LICENSE.txt)
+    PS3 (DualShock 3) picture: gamepadviewer-skins by frolovlife,
+    https://github.com/frolovlife/gamepadviewer-skins  -  Mozilla Public Licence 2.0
+    (LICENSES/art-frolovlife-gamepadviewer-skins-LICENSE-MPL-2.0.txt). The source
+    form of the modified file is controllers/ps3.svg itself (plain SVG text).
+    Padshift's changes to all pictures: editor data removed, each button tagged
+    so it can light up, a few one-piece shapes split into separate buttons
+    (tools/build-art.py does this).
+
+3D controller models (resources/app.asar: src/renderer/controllers/3d/*.glb)
+    Shown only when the 3D view is on. Licensed Creative Commons Attribution 4.0
+    (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; see
+    LICENSES/3d-models-CC-BY-4.0.txt). Padshift's changes to every model: turned
+    to face the front, resized, textures made smaller, sticks/triggers/bumpers set
+    up to move, and thin see-through "glow skins" added over each button so it
+    can light up when pressed.
+    PS3 (DualShock 3): "Gamepad Sony DualShock 3" by NPCxBot,
+        https://sketchfab.com/3d-models/a7c82b41d2524ffeba28798b357daebd
+        Also recoloured from red to black.
+    Xbox One: "Xbox One Controller" by tive-o,
+        https://sketchfab.com/3d-models/3b6e6d2bb187444ea66c27708cf861de
+        Also: texture cleaned (dirt, scratches and green tint removed).
+    PS5 (DualSense): DualSense model, CC BY 4.0. [AUTHOR + LINK TO BE ADDED]
+    PS4 (DualShock 4): "DualShock 4 Wireless" model, CC BY 4.0.
+        [AUTHOR + LINK TO BE ADDED]
+    Xbox 360: Xbox 360 controller game asset, CC BY 4.0. [AUTHOR + LINK TO BE ADDED]
+    Switch Pro: made with Meshy AI. [CREATOR + LICENCE TO BE CONFIRMED]
+    Xbox Series X|S: made for Padshift.
+
+Fonts: Instrument Sans, Instrument Serif, IBM Plex Sans Arabic, DM Mono
+    SIL Open Font Licence 1.1  (LICENSES/font-*.txt)
+
+Interface sounds (resources/app.asar: src/renderer/sounds/*.ogg)
+    SND01 "sine" by sound designer Yasuhiro Tsuchiya, from SND (https://snd.dev/,
+    https://github.com/snd-lib/snd-lib, Dentsu Inc.). Free for commercial and
+    non-commercial use; copyright stays with the sound designer.
+    (LICENSES/sounds-SND-UI-sound-kit.txt)
+
+Drivers (shipped unmodified in resources/drivers; installed only when you
+click Install, after their checksum and Microsoft/publisher signature are checked)
+-----------------------------------------------------------------------------
+usbip-win2 0.9.8.1  -  https://github.com/vadimgrn/usbip-win2  -  BSD 2-Clause
+    (LICENSES/usbip-win2-LICENSE.txt)
+    Microsoft-signed driver that lets VIIPER's virtual controllers appear in Windows.
+HidHide 1.5.230  -  https://github.com/nefarius/HidHide  -  MIT licence
+    (LICENSES/HidHide-LICENSE.txt)
+    Hides a real controller from games, so they don't see it twice.
+If the bundled files are missing or changed, Padshift downloads the same
+versions from their official releases instead.
+
+Adaptive-trigger effect formats follow John "Nielk1" Klein's documented DualSense
+trigger effects (MIT).
+
+Padshift's interface is original work. The adaptive-trigger panel's feature
+list was inspired by DualSenseX (Paliverse); no code or images were taken from it.
+Padshift is not made by or affiliated with Sony, Microsoft or Nintendo.
+PlayStation, DualSense, DualShock, Xbox and Nintendo Switch are trademarks of
+their owners; they are named only to say which controllers work.
