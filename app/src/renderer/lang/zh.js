@@ -246,7 +246,7 @@
   "upd.err.blocked": "Windows 阻止了更新完成。没有任何损坏。请点击「重试」。如果再次发生，请查看 START HERE 中的「Updates」部分。",
   "upd.err.write": "Padshift 无法修改自己的文件夹（它位于 Program Files 等受保护的位置）。请把 Padshift 文件夹移到「文档」或桌面后再试。",
   "upd.title": "更新", "upd.help": "你也可以把 Padshift 的 zip 放进 文档\\Padshift Updates。", "upd.auto": "自动更新", "upd.auto.help": "新版本会在下次启动 Padshift 时自动安装。你的手柄和设置会保留。", "upd.readyAuto": "Padshift {v} 已就绪。它会在下次启动 Padshift 时自动安装。", "upd.downloading": "正在下载 Padshift {v}… {p}%", "upd.latest": "你已是最新版本。",
-  "upd.open": "打开文件夹", "upd.check": "立即检查",
+  "upd.open": "打开文件夹", "upd.check": "立即检查", "upd.installing": "正在更新到 {v}… Padshift 几秒后会自动重新打开。",
   "wel.replay": "欢迎导览", "wel.replay.help": "再次观看问候和简短导览。", "wel.replay.btn": "再看一次",
   "upd.badzip": "这个更新 zip 不完整。Padshift 未被修改。请重新下载并放进文件夹。",
   "wel.hi": "你好，{name}。", "wel.hi.anon": "你好！",

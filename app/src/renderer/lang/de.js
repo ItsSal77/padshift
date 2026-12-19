@@ -246,7 +246,7 @@
   "upd.err.blocked": "Windows hat das Update nicht abschließen lassen. Nichts ist kaputt. Klicke auf Erneut versuchen. Passiert es wieder, siehe „Updates“ in START HERE.",
   "upd.err.write": "Padshift kann seinen eigenen Ordner nicht ändern (er liegt an einem geschützten Ort wie Programme). Verschiebe den Padshift-Ordner nach Dokumente oder auf den Desktop und versuche es erneut.",
   "upd.title": "Updates", "upd.help": "Du kannst auch ein Padshift-Zip in Dokumente\\Padshift Updates legen.", "upd.auto": "Automatisch aktualisieren", "upd.auto.help": "Neue Versionen installieren sich beim nächsten Start von Padshift von selbst. Deine Controller und Einstellungen bleiben erhalten.", "upd.readyAuto": "Padshift {v} ist bereit. Es installiert sich beim nächsten Start von Padshift von selbst.", "upd.downloading": "Lade Padshift {v}… {p}%", "upd.latest": "Du hast die neueste Version.",
-  "upd.open": "Ordner öffnen", "upd.check": "Jetzt prüfen",
+  "upd.open": "Ordner öffnen", "upd.check": "Jetzt prüfen", "upd.installing": "Update auf {v} … Padshift öffnet sich in ein paar Sekunden von selbst.",
   "wel.replay": "Willkommenstour", "wel.replay.help": "Begrüßung und kurze Tour noch einmal ansehen.", "wel.replay.btn": "Nochmal ansehen",
   "upd.badzip": "Dieses Update-Zip ist unvollständig. Padshift wurde nicht geändert. Lade es erneut herunter und lege es in den Ordner.",
   "wel.hi": "Hallo, {name}.", "wel.hi.anon": "Hallo!",

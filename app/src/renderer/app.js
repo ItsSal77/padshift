@@ -358,7 +358,7 @@
     document.documentElement.dataset.motion = s.motion === 'calm' ? 'calm' : 'full';
     if (V3.view) V3.view.setColours(v3Colours());
     I18N.setLang(s.lang || 'en');
-    api.trayLabels({ open: t('tray.open'), quit: t('tray.quit') });
+    api.trayLabels({ open: t('tray.open'), quit: t('tray.quit'), updating: t('upd.installing'), rtl: I18N.lang === 'ar' });
   }
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function svgUrl(svg) { return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`; }

@@ -1,12 +1,19 @@
-PADSHIFT 1.0.1 - WHAT'S NEW
+PADSHIFT 1.0.2 - WHAT'S NEW
+
+Fixed in 1.0.2
+- Updates now install properly: a small window shows while Padshift updates,
+  and it opens again by itself in a few seconds.
+- Files older versions had, like the separate Arabic START HERE, are now
+  removed when updating.
+- Padshift could stay running in the background after you quit it. Fixed.
+
+-----------------------------------------------------------------------------
+EARLIER VERSIONS
 
 Fixed in 1.0.1
 - The support button at the top is easier to see, and clicking it now always
   opens Ko-fi in your browser.
 - START HERE is now one file, with a quick start in all 10 languages.
-
------------------------------------------------------------------------------
-EARLIER VERSIONS
 
 1.0.0
 - Padshift is now on GitHub and updates itself from there. New versions

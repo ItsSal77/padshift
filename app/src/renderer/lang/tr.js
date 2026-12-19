@@ -246,7 +246,7 @@
   "upd.err.blocked": "Windows güncellemenin bitmesine izin vermedi. Hiçbir şey bozulmadı. Tekrar dene'ye tıkla. Yine olursa START HERE içindeki «Updates» bölümüne bak.",
   "upd.err.write": "Padshift kendi klasörünü değiştiremiyor (Program Files gibi korumalı bir yerde). Padshift klasörünü Belgeler'e veya Masaüstü'ne taşı ve tekrar dene.",
   "upd.title": "Güncellemeler", "upd.help": "Bir Padshift zip dosyasını Belgeler\\Padshift Updates klasörüne de koyabilirsin.", "upd.auto": "Otomatik güncelle", "upd.auto.help": "Yeni sürümler Padshift bir sonraki başladığında kendiliğinden yüklenir. Kolların ve ayarların korunur.", "upd.readyAuto": "Padshift {v} hazır. Padshift bir sonraki başladığında kendiliğinden yüklenecek.", "upd.downloading": "Padshift {v} indiriliyor… %{p}", "upd.latest": "En yeni sürüme sahipsin.",
-  "upd.open": "Klasörü aç", "upd.check": "Şimdi kontrol et",
+  "upd.open": "Klasörü aç", "upd.check": "Şimdi kontrol et", "upd.installing": "{v} sürümüne güncelleniyor… Padshift birkaç saniye içinde kendiliğinden açılacak.",
   "wel.replay": "Hoş geldin turu", "wel.replay.help": "Karşılamayı ve kısa turu tekrar izle.", "wel.replay.btn": "Tekrar izle",
   "upd.badzip": "Bu güncelleme zip dosyası eksik. Padshift değiştirilmedi. Tekrar indir ve klasöre koy.",
   "wel.hi": "Merhaba, {name}.", "wel.hi.anon": "Merhaba!",

@@ -1,6 +1,78 @@
 // Release notes shown once after an update, in the app's language (English when a language is missing).
 // Newest version first. Each version: { lang: [[heading, [item, ...]], ...] }.
 window.PADSHIFT_NOTES = {
+  '1.0.2': {
+    en: [
+      ["Fixed in 1.0.2", [
+        "Updates now install properly: a small window shows while Padshift updates, and it opens again by itself in a few seconds.",
+        "Files older versions had, like the separate Arabic START HERE, are now removed when updating.",
+        "Padshift could stay running in the background after you quit it. Fixed.",
+      ]],
+    ],
+    ar: [
+      ["إصلاحات 1.0.2", [
+        "أصبحت التحديثات تُثبَّت كما يجب: تظهر نافذة صغيرة أثناء التحديث، ثم يفتح Padshift من جديد وحده خلال ثوانٍ.",
+        "تُحذف الآن عند التحديث الملفات التي كانت في الإصدارات القديمة، مثل ملف START HERE العربي المنفصل.",
+        "كان Padshift قد يبقى يعمل في الخلفية بعد إغلاقه. تم الإصلاح.",
+      ]],
+    ],
+    es: [
+      ["Arreglado en 1.0.2", [
+        "Las actualizaciones ahora se instalan bien: aparece una ventanita mientras Padshift se actualiza y se vuelve a abrir solo en unos segundos.",
+        "Los archivos de versiones anteriores, como el START HERE en árabe aparte, ahora se borran al actualizar.",
+        "Padshift podía seguir abierto en segundo plano después de cerrarlo. Arreglado.",
+      ]],
+    ],
+    pt: [
+      ["Corrigido na 1.0.2", [
+        "As atualizações agora instalam direito: uma janelinha aparece enquanto o Padshift atualiza, e ele abre de novo sozinho em alguns segundos.",
+        "Arquivos de versões antigas, como o START HERE separado em árabe, agora são apagados ao atualizar.",
+        "O Padshift podia continuar rodando em segundo plano depois de fechado. Corrigido.",
+      ]],
+    ],
+    fr: [
+      ["Corrigé dans 1.0.2", [
+        "Les mises à jour s’installent maintenant correctement : une petite fenêtre s’affiche pendant la mise à jour, et Padshift se rouvre tout seul en quelques secondes.",
+        "Les fichiers des anciennes versions, comme le START HERE séparé en arabe, sont maintenant supprimés lors de la mise à jour.",
+        "Padshift pouvait rester ouvert en arrière-plan après l’avoir quitté. Corrigé.",
+      ]],
+    ],
+    de: [
+      ["Behoben in 1.0.2", [
+        "Updates installieren sich jetzt richtig: Ein kleines Fenster zeigt das Update an, und Padshift öffnet sich nach ein paar Sekunden von selbst.",
+        "Dateien älterer Versionen, etwa das separate arabische START HERE, werden beim Update jetzt entfernt.",
+        "Padshift konnte nach dem Beenden im Hintergrund weiterlaufen. Behoben.",
+      ]],
+    ],
+    ru: [
+      ["Исправлено в 1.0.2", [
+        "Обновления теперь устанавливаются как надо: во время обновления видно небольшое окно, а через несколько секунд Padshift сам открывается снова.",
+        "Файлы старых версий, например отдельный арабский START HERE, теперь удаляются при обновлении.",
+        "Padshift мог оставаться запущенным в фоне после выхода. Исправлено.",
+      ]],
+    ],
+    tr: [
+      ["1.0.2'de düzeltilenler", [
+        "Güncellemeler artık düzgün yükleniyor: Padshift güncellenirken küçük bir pencere görünüyor ve birkaç saniye içinde kendiliğinden yeniden açılıyor.",
+        "Ayrı Arapça START HERE gibi eski sürümlerden kalan dosyalar artık güncellemede siliniyor.",
+        "Padshift kapattıktan sonra arka planda açık kalabiliyordu. Düzeltildi.",
+      ]],
+    ],
+    zh: [
+      ["1.0.2 修复", [
+        "更新现在可以正常安装：更新时会显示一个小窗口，几秒后 Padshift 会自动重新打开。",
+        "旧版本留下的文件（例如单独的阿拉伯语 START HERE）现在会在更新时删除。",
+        "退出 Padshift 后它有时仍在后台运行。已修复。",
+      ]],
+    ],
+    ja: [
+      ["1.0.2 の修正", [
+        "更新が正しくインストールされるようになりました：更新中は小さなウィンドウが表示され、数秒後に Padshift が自動で開きます。",
+        "古いバージョンのファイル（別になっていたアラビア語の START HERE など）が更新時に削除されるようになりました。",
+        "終了した後も Padshift がバックグラウンドで動き続けることがありました。修正しました。",
+      ]],
+    ],
+  },
   '1.0.1': {
     en: [
       ["Fixed in 1.0.1", [

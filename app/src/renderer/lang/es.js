@@ -246,7 +246,7 @@
   "upd.err.blocked": "Windows no dejó terminar la actualización. No se rompió nada. Pulsa Reintentar. Si vuelve a pasar, consulta «Updates» en START HERE.",
   "upd.err.write": "Padshift no puede modificar su propia carpeta (está en un lugar protegido como Archivos de programa). Mueve la carpeta de Padshift a Documentos o al Escritorio y vuelve a intentarlo.",
   "upd.title": "Actualizaciones", "upd.help": "También puedes poner un zip de Padshift en Documentos\\Padshift Updates.", "upd.auto": "Actualizar automáticamente", "upd.auto.help": "Las nuevas versiones se instalan solas la próxima vez que se inicie Padshift. Tus mandos y ajustes se mantienen.", "upd.readyAuto": "Padshift {v} está listo. Se instalará solo la próxima vez que se inicie Padshift.", "upd.downloading": "Descargando Padshift {v}… {p}%", "upd.latest": "Tienes la versión más reciente.",
-  "upd.open": "Abrir carpeta", "upd.check": "Buscar ahora",
+  "upd.open": "Abrir carpeta", "upd.check": "Buscar ahora", "upd.installing": "Actualizando a {v}… Padshift se abrirá solo en unos segundos.",
   "wel.replay": "Tour de bienvenida", "wel.replay.help": "Vuelve a ver el saludo y el breve tour.", "wel.replay.btn": "Ver de nuevo",
   "upd.badzip": "Ese zip de actualización está incompleto. Padshift no se cambió. Descárgalo de nuevo y ponlo en la carpeta.",
   "wel.hi": "Hola, {name}.", "wel.hi.anon": "¡Hola!",

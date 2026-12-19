@@ -14,6 +14,13 @@ const WIN = process.platform === 'win32';
 const VIIPER_API = 3242;
 const VIIPER_USB = 3241;
 
+// Started as the update installer (by the old Padshift, from the unpacked update): do only that.
+const INSTALL_JOB = (process.argv.find((a) => a.startsWith('--padshift-install=')) || '').slice('--padshift-install='.length);
+if (INSTALL_JOB) {
+  require('./installer').run(INSTALL_JOB);
+  return;   // eslint-disable-line no-unreachable -- the rest is the normal app
+}
+
 if (DEMO && process.env.PADSHIFT_DEMO_DIR) app.setPath('userData', process.env.PADSHIFT_DEMO_DIR);
 const BOOT_DATA = app.getPath('userData');
 const BOOT_LOG = path.join(BOOT_DATA, 'padshift.log');
@@ -1156,71 +1163,6 @@ try {
   'ok'
 } catch { 'error: ' + $_.Exception.Message }
 `;
-const UPDATE_APPLY_PS1 = String.raw`
-param([int]$AppPid, [string]$Src, [string]$Dst, [string]$Exe, [string]$Result, [string]$Zip, [string]$Version, [string]$Stage, [string]$Hidden = '0')
-$ErrorActionPreference = 'Continue'
-$Log = Join-Path (Split-Path -Parent $Result) 'update-log.txt'
-function L($m) { try { Add-Content -LiteralPath $Log -Value ('[' + (Get-Date -Format s) + '] ' + $m) -Encoding UTF8 } catch {} }
-function Done($ok, $err) {
-  try { @{ ok = $ok; version = $Version; error = $err } | ConvertTo-Json | Set-Content -LiteralPath $Result -Encoding UTF8 } catch { L ('result: ' + $_.Exception.Message) }
-}
-# only Padshift's own programs inside this exact folder: never a different folder whose name starts
-# the same ("Padshift 2"), and never other apps when Padshift sits on the Desktop or a drive root
-$Sep = [IO.Path]::DirectorySeparatorChar
-$DstP = $Dst.TrimEnd($Sep) + $Sep
-$Names = @(Get-ChildItem -LiteralPath $Src -Recurse -File -Filter '*.exe' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name.ToLowerInvariant() })
-$Names += (Split-Path -Leaf $Exe).ToLowerInvariant()
-function Busy { @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($DstP, [StringComparison]::OrdinalIgnoreCase) -and ($Names -contains ([IO.Path]::GetFileName($_.Path).ToLowerInvariant())) }) }
-function Installed { try { (Get-Content -LiteralPath (Join-Path $Dst 'version-info.json') -Raw | ConvertFrom-Json).version } catch { '' } }
-L ('installing ' + $Version + ' into ' + $Dst)
-try { Wait-Process -Id $AppPid -Timeout 60 -ErrorAction SilentlyContinue } catch {}
-# Padshift's helpers (the core, VIIPER, Electron's own processes) close with it: wait for them,
-# then end whatever from this folder is still running, so no file is held open
-for ($i = 0; $i -lt 30; $i++) { if ((Busy).Count -eq 0) { break }; Start-Sleep -Milliseconds 500 }
-$left = Busy
-if ($left.Count -gt 0) {
-  L ('still running, ending: ' + (($left | ForEach-Object { $_.ProcessName + ' ' + $_.Id }) -join ', '))
-  $left | Stop-Process -Force -ErrorAction SilentlyContinue
-  Start-Sleep -Seconds 2
-}
-$ok = $false; $err = ''
-# robocopy (part of Windows) waits and retries a file that is briefly in use; 0-7 means it worked
-$rc = -1
-try { & robocopy.exe $Src $Dst /E /R:10 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null; $rc = $LASTEXITCODE } catch { L ('robocopy not available: ' + $_.Exception.Message) }
-L ('robocopy exit ' + $rc)
-if ($rc -ge 0 -and $rc -lt 8) { $ok = $true }
-else {
-  for ($try = 0; $try -lt 6 -and -not $ok; $try++) {
-    try { Copy-Item -Path (Join-Path $Src '*') -Destination $Dst -Recurse -Force -ErrorAction Stop; $ok = $true }
-    catch { $err = $_.Exception.Message; L ('copy: ' + $err); Start-Sleep -Seconds 1 }
-  }
-}
-# only call it installed when the folder really has the new version now
-$now = Installed
-if ($ok -and $now -ne $Version) { $ok = $false; $err = 'files-in-use' }
-if (-not $ok -and -not $err) { $err = 'files-in-use' }
-L ('installed version now ' + $now + ', ok=' + $ok + ' ' + $err)
-if ($ok) {
-  try {
-    $done = Join-Path (Split-Path -Parent $Zip) 'Installed'
-    New-Item -ItemType Directory -Force -Path $done | Out-Null
-    Move-Item -LiteralPath $Zip -Destination (Join-Path $done (Split-Path -Leaf $Zip)) -Force
-  } catch { L ('move zip: ' + $_.Exception.Message) }
-}
-Done $ok $err
-try { Remove-Item -LiteralPath $Stage -Recurse -Force -ErrorAction SilentlyContinue } catch {}
-# .NET starts the exe by its exact path, so folder names with [ ] or other odd characters are fine
-$psi = New-Object Diagnostics.ProcessStartInfo
-$psi.FileName = $Exe
-$psi.Arguments = $(if ($Hidden -eq '1') { '--updated --hidden' } else { '--updated' })
-$psi.WorkingDirectory = $Dst
-$psi.UseShellExecute = $false
-try { [Diagnostics.Process]::Start($psi) | Out-Null; L 'reopened Padshift' }
-catch {
-  L ('reopen: ' + $_.Exception.Message)
-  try { if ($Hidden -eq '1') { Start-Process -FilePath $Exe -ArgumentList '--updated','--hidden' } else { Start-Process -FilePath $Exe -ArgumentList '--updated' }; L 'reopened Padshift' } catch { L ('reopen: ' + $_.Exception.Message) }
-}
-`;
 async function applyUpdate() {
   if (!updateFound || updateState === 'preparing') return { ok: false, error: 'none' };
   if (!app.isPackaged) return { ok: false, error: 'dev' };
@@ -1256,12 +1198,16 @@ async function applyUpdate() {
     send('update', { ...updatePublic(), error: err });
     return { ok: false, error: err };
   }
-  const ps1 = path.join(tmp, 'apply.ps1');
-  fs.writeFileSync(ps1, '\ufeff' + UPDATE_APPLY_PS1, 'utf8');
-  const dst = path.dirname(process.execPath);
-  const child = spawn(PS_EXE, ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', ...(WIN ? ['-WindowStyle', 'Hidden'] : []), '-File', ps1,
-    '-AppPid', String(process.pid), '-Src', src, '-Dst', dst, '-Exe', process.execPath, '-Result', UPDATE_RESULT,
-    '-Zip', file, '-Version', version, '-Stage', tmp, '-Hidden', START_HIDDEN && !(win && win.isVisible()) ? '1' : '0'], { detached: true, stdio: 'ignore', windowsHide: true });
+  // the new Padshift installs itself: it waits for this one to close, copies its files over this
+  // folder (showing a small "Updating" window) and opens Padshift again
+  const jobFile = path.join(tmp, 'install.json');
+  const hidden = START_HIDDEN && !(win && win.isVisible());
+  fs.writeFileSync(jobFile, JSON.stringify({
+    appPid: process.pid, src, dst: dstDir, exe: process.execPath, result: UPDATE_RESULT, zip: file, version, stage: tmp, hidden,
+    text: trayLabels.updating ? trayLabels.updating.replace('{v}', version) : '', rtl: !!trayLabels.rtl,
+  }));
+  const testArgs = (process.env.PADSHIFT_TEST_ARGS || '').split(' ').filter(Boolean);   // test machines only
+  const child = spawn(path.join(src, exeName), [`--padshift-install=${jobFile}`, ...testArgs], { cwd: src, detached: true, stdio: 'ignore' });
   // only close once the installer is really running: if Windows refuses to start it, stay open and say so
   const started = await new Promise((resolve) => {
     child.once('spawn', () => resolve(true));
@@ -1276,6 +1222,7 @@ async function applyUpdate() {
     return { ok: false, error: 'no-installer' };
   }
   child.unref();
+  log('update installer started', child.pid || '?');
   try { fs.writeFileSync(UPDATE_PENDING, JSON.stringify({ version, at: Date.now() })); } catch (_) { /* ignore */ }
   log('update', version, 'applying; closing');
   quitting = true;
@@ -1334,10 +1281,20 @@ app.whenReady().then(async () => {
   createTray();
   await startViiper();
   startCore();
-  // 0.4.7 to 0.4.9 put a "safe graphics" launcher next to Padshift.exe; Padshift now switches to
-  // safe graphics by itself, and an update doesn't delete old files, so remove that one here
+  // tidy up after earlier versions and installs
   if (WIN && app.isPackaged) {
-    try { fs.unlinkSync(path.join(path.dirname(process.execPath), 'Padshift (safe graphics).cmd')); log('removed the old safe graphics launcher'); } catch (_) { /* not there */ }
+    // files older versions had (a manual install or an old installer leaves them behind)
+    for (const f of require('./installer').OBSOLETE) {
+      try { fs.unlinkSync(path.join(path.dirname(process.execPath), f)); log('removed old file', f); } catch (_) { /* not there */ }
+    }
+    // unpacked updates from earlier installs (the installer can't delete the folder it runs from)
+    try {
+      for (const d of fs.readdirSync(os.tmpdir())) {
+        if (!/^padshift-update-/.test(d)) continue;
+        const full = path.join(os.tmpdir(), d);
+        if (Date.now() - fs.statSync(full).mtimeMs > 30 * 60 * 1000) fs.rmSync(full, { recursive: true, force: true });
+      }
+    } catch (_) { /* ignore */ }
   }
   // a copied or moved Padshift folder: point 'start with Windows' at this copy
   if (WIN && app.isPackaged && settings.autostart) { try { app.setLoginItemSettings({ openAtLogin: true, args: ['--hidden'] }); } catch (_) { /* ignore */ } }
@@ -1364,7 +1321,7 @@ app.on('before-quit', (e) => {
     coreProc.once('exit', () => setTimeout(done, 100));
     coreSend({ cmd: 'quit' });
     setTimeout(done, 2000);
-  } else done();
+  } else setImmediate(done);   // not inside this handler: a quit asked for during before-quit gets dropped
 });
 app.on('window-all-closed', () => {
   if (!settings.keepInTray) app.quit();
