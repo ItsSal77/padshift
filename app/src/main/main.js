@@ -1158,7 +1158,13 @@ function L($m) { try { Add-Content -LiteralPath $Log -Value ('[' + (Get-Date -Fo
 function Done($ok, $err) {
   try { @{ ok = $ok; version = $Version; error = $err } | ConvertTo-Json | Set-Content -LiteralPath $Result -Encoding UTF8 } catch { L ('result: ' + $_.Exception.Message) }
 }
-function Busy { @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($Dst, [StringComparison]::OrdinalIgnoreCase) }) }
+# only Padshift's own programs inside this exact folder: never a different folder whose name starts
+# the same ("Padshift 2"), and never other apps when Padshift sits on the Desktop or a drive root
+$Sep = [IO.Path]::DirectorySeparatorChar
+$DstP = $Dst.TrimEnd($Sep) + $Sep
+$Names = @(Get-ChildItem -LiteralPath $Src -Recurse -File -Filter '*.exe' -ErrorAction SilentlyContinue | ForEach-Object { $_.Name.ToLowerInvariant() })
+$Names += (Split-Path -Leaf $Exe).ToLowerInvariant()
+function Busy { @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($DstP, [StringComparison]::OrdinalIgnoreCase) -and ($Names -contains ([IO.Path]::GetFileName($_.Path).ToLowerInvariant())) }) }
 function Installed { try { (Get-Content -LiteralPath (Join-Path $Dst 'version-info.json') -Raw | ConvertFrom-Json).version } catch { '' } }
 L ('installing ' + $Version + ' into ' + $Dst)
 try { Wait-Process -Id $AppPid -Timeout 60 -ErrorAction SilentlyContinue } catch {}
@@ -1197,10 +1203,17 @@ if ($ok) {
 }
 Done $ok $err
 try { Remove-Item -LiteralPath $Stage -Recurse -Force -ErrorAction SilentlyContinue } catch {}
-try {
-  if ($Hidden -eq '1') { Start-Process -FilePath $Exe -ArgumentList '--updated','--hidden' } else { Start-Process -FilePath $Exe -ArgumentList '--updated' }
-  L 'reopened Padshift'
-} catch { L ('reopen: ' + $_.Exception.Message) }
+# .NET starts the exe by its exact path, so folder names with [ ] or other odd characters are fine
+$psi = New-Object Diagnostics.ProcessStartInfo
+$psi.FileName = $Exe
+$psi.Arguments = $(if ($Hidden -eq '1') { '--updated --hidden' } else { '--updated' })
+$psi.WorkingDirectory = $Dst
+$psi.UseShellExecute = $false
+try { [Diagnostics.Process]::Start($psi) | Out-Null; L 'reopened Padshift' }
+catch {
+  L ('reopen: ' + $_.Exception.Message)
+  try { if ($Hidden -eq '1') { Start-Process -FilePath $Exe -ArgumentList '--updated','--hidden' } else { Start-Process -FilePath $Exe -ArgumentList '--updated' }; L 'reopened Padshift' } catch { L ('reopen: ' + $_.Exception.Message) }
+}
 `;
 async function applyUpdate() {
   if (!updateFound || updateState === 'preparing') return { ok: false, error: 'none' };
