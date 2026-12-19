@@ -162,11 +162,6 @@
    "skin": "xboxseries"
   },
   {
-   "id": "xboxone",
-   "out": 1,
-   "skin": "xboxone"
-  },
-  {
    "id": "xbox360",
    "out": 1,
    "skin": "xbox360"

@@ -1,6 +1,12 @@
-PADSHIFT 0.5.2 - WHAT'S NEW
+PADSHIFT 0.5.3 - WHAT'S NEW
 
-3D view (Settings -> 3D, or the "3D" button on your controller's picture)
+Simpler choices
+- "Xbox One" and "Xbox Series" are now one choice: "Xbox One / Series". Games
+  got the same controller from both, so you no longer have to wonder which to
+  pick. If you had chosen Xbox One before, it moves over by itself.
+- Your Xbox Series controller still shows as itself (with its Share button).
+
+3D view (new in 0.5.2; Settings -> 3D, or the "3D" button on your controller)
 - Realistic 3D models for every controller: PS5 DualSense, PS4 DualShock 4,
   PS3 DualShock 3, Xbox One, Xbox Series X|S, Xbox 360 and Switch Pro.
 - Every button lights up in your colour when you press it: face buttons, D-pad,
@@ -13,4 +19,4 @@ PADSHIFT 0.5.2 - WHAT'S NEW
 
 Everything else (remapping, dead zones, speed, light, vibration, adaptive
 triggers, hiding controllers, the tour, English/Arabic, themes) works exactly
-as in 0.5.1. Your settings are kept.
+as before. Your settings are kept.

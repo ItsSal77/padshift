@@ -178,6 +178,8 @@
       derive(key);
       setTimeout(() => api.configure(key, c), 0);   // keep the converted settings
     }
+    // 0.5.3: Xbox One and Xbox Series are one choice (games got the same virtual controller from both)
+    if (c.ui.target === 'xboxone') c.ui.target = 'xboxseries';
     return c;
   }
 

@@ -27,7 +27,7 @@
 
     'tgt.ps5': 'PS5 controller', 'tgt.ps5.sub': 'DualSense. Adaptive triggers and PS5 buttons in games that support them.',
     'tgt.ps4': 'PS4 controller', 'tgt.ps4.sub': 'DualShock 4. PlayStation buttons in games that support them.',
-    'tgt.xboxseries': 'Xbox Series', 'tgt.xboxseries.sub': 'Works with almost every PC game.',
+    'tgt.xboxseries': 'Xbox One / Series', 'tgt.xboxseries.sub': 'Works with almost every PC game.',
     'tgt.xboxone': 'Xbox One', 'tgt.xboxone.sub': 'Works with almost every PC game.',
     'tgt.xbox360': 'Xbox 360', 'tgt.xbox360.sub': 'Works with almost every PC game, even very old ones.',
     'tgt.switchpro': 'Switch Pro', 'tgt.switchpro.sub': 'Nintendo layout. Works in Steam games and emulators, not in Xbox-only games.',
@@ -307,7 +307,7 @@
 
     'tgt.ps5': 'يد PS5', 'tgt.ps5.sub': 'DualSense. زنادات تكيّفية وأزرار PS5 في الألعاب التي تدعمها.',
     'tgt.ps4': 'يد PS4', 'tgt.ps4.sub': 'DualShock 4. أزرار بلايستيشن في الألعاب التي تدعمها.',
-    'tgt.xboxseries': 'Xbox Series', 'tgt.xboxseries.sub': 'تعمل مع كل ألعاب الكمبيوتر تقريبًا.',
+    'tgt.xboxseries': 'Xbox One / Series', 'tgt.xboxseries.sub': 'تعمل مع كل ألعاب الكمبيوتر تقريبًا.',
     'tgt.xboxone': 'Xbox One', 'tgt.xboxone.sub': 'تعمل مع كل ألعاب الكمبيوتر تقريبًا.',
     'tgt.xbox360': 'Xbox 360', 'tgt.xbox360.sub': 'تعمل مع كل ألعاب الكمبيوتر تقريبًا، حتى القديمة جدًا.',
     'tgt.switchpro': 'Switch Pro', 'tgt.switchpro.sub': 'ترتيب نينتندو. تعمل في ألعاب Steam والمحاكيات، وليس في الألعاب التي تدعم Xbox فقط.',
