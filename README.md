@@ -1,0 +1,100 @@
+<p align="center">
+  <img src="docs/img/main-3d.png" alt="Padshift showing a DualSense in 3D, played as an Xbox controller" width="860">
+</p>
+
+<h1 align="center">Padshift</h1>
+<p align="center"><b>Every controller, one app.</b><br>
+Use any controller in any PC game. Free, no ads, no account.</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>⬇ Download for Windows</b></a> ·
+  <a href="https://ko-fi.com/saleh77">☕ Buy me a coffee</a>
+</p>
+
+---
+
+Padshift makes your controller look like the one a game expects. Plug in a PS5, PS4, PS3, Xbox, Switch Pro or an unusual USB pad, and games see an Xbox controller, a PS5 controller or whatever you pick. Buttons, on-screen icons and vibration just work.
+
+It replaces DS4Windows, DSX and the old Xbox 360 tools with one app.
+
+## Features
+
+- **Any controller:** DualSense, DualShock 4, DualShock 3, Xbox One / Series, Xbox 360, Switch Pro, and unknown pads, with the layout guessed automatically.
+- **Play as:** Xbox One / Series, Xbox 360, PS5, PS4 or Switch Pro.
+- **Plug and play:** a new controller works in games as soon as you connect it, over a cable or Bluetooth.
+- **Remap any button** by clicking it on the picture.
+- **Sticks and triggers:** dead zones (fixes drift), response curves, instant trigger.
+- **DualSense:** adaptive triggers (from the game or your own effects), lightbar, vibration.
+- **3D view:** a realistic model of your controller that tilts with your hands, live.
+- **Hide the real controller** from games, so they don't see two.
+- **Live delay meter:** the bottom bar shows exactly how much delay Padshift adds (usually well under 1 ms).
+- **10 languages:** English, Arabic, Spanish, Portuguese, French, German, Russian, Turkish, Chinese and Japanese.
+- **Updates itself** from this page, and shows what's new after each update.
+
+<p align="center">
+  <img src="docs/img/main-2d.png" alt="A DualShock 4 played as an Xbox controller, purple theme" width="420">
+  <img src="docs/img/settings.png" alt="Settings" width="420">
+</p>
+<p align="center">
+  <img src="docs/img/welcome.png" alt="The welcome tour" width="420">
+  <img src="docs/img/whats-new.png" alt="The What's new card after an update" width="420">
+</p>
+
+## Install
+
+1. Download **Padshift-x.y.z-Windows-x64.zip** from the [latest release](../../releases/latest).
+2. Unzip it anywhere, for example your Desktop or Documents. Not in Program Files.
+3. Double-click **Padshift.exe**.
+   - Windows may say "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. (The app isn't code-signed yet.)
+4. The short welcome tour installs two small free drivers with one click (Windows asks once).
+5. Connect your controller and press any button. That's it.
+
+Keep Padshift running in the tray (next to the clock) while you play.
+
+**Requirements:** Windows 10 or 11, 64-bit.
+
+## Updates
+
+Padshift checks this page for new versions and installs them by itself the next time it starts. Your controllers and settings are kept. You can turn this off in Settings → About.
+
+## Controller not showing up?
+
+Click **Devices** at the top of the app. The Windows check there explains what's wrong in plain words (a charge-only cable, a missing driver, a controller hidden by another app) and offers a fix. If it's still missing, press **Copy report** and [open an issue](../../issues/new) with it.
+
+## Support
+
+Padshift is free and will stay free. If it saved you some hassle, you can [buy me a coffee](https://ko-fi.com/saleh77). Thank you!
+
+## Credits
+
+Padshift is built on great free software:
+
+- [SDL](https://www.libsdl.org/) reads controllers, with layouts from [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB).
+- [VIIPER](https://github.com/Alia5/VIIPER) and [usbip-win2](https://github.com/vadimgrn/usbip-win2) create the virtual controllers.
+- [HidHide](https://github.com/nefarius/HidHide) hides the real controller from games.
+- [Electron](https://www.electronjs.org/) and [three.js](https://threejs.org/) run the app and the 3D view.
+
+Controller pictures: Gamepad Asset Pack by AL2009man (MIT) and gamepadviewer-skins by frolovlife (MPL-2.0).
+
+3D models, all [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted for Padshift (moving parts and button glow added):
+
+| Controller | Model | Artist |
+|---|---|---|
+| PS5 DualSense | [Playstation 5 Dualsense](https://sketchfab.com/3d-models/playstation-5-dualsense-878c1f882808477ab81c2fe86d5a3936) | AHarmlessPotato |
+| PS4 DualShock 4 | [DualShock 4 Wireless Controller](https://sketchfab.com/3d-models/dualshock-4-wireless-controller-96d285ca2f974c2c8dab003852e2f4c7) | albertolicea00 |
+| PS3 DualShock 3 | [Gamepad Sony DualShock 3](https://sketchfab.com/3d-models/a7c82b41d2524ffeba28798b357daebd) | NPCxBot |
+| Xbox One / Series | [Xbox One Controller](https://sketchfab.com/3d-models/3b6e6d2bb187444ea66c27708cf861de) | tive-o |
+| Xbox 360 | [xbox 360 controller (improvised) - Game Asset](https://sketchfab.com/3d-models/xbox-360-controller-improvised-game-asset-86824064287b4c1fbc8810f5144b611e) | ScreamingHomie |
+| Switch Pro | [Nintendo Switch Pro Controller](https://sketchfab.com/3d-models/nintendo-switch-pro-controller-7b739b6bde5445e3ba4b861ed84fdfdf) | wdwadwadawfef4tr454feewdf |
+
+Full licence texts are in `packaging/win/THIRD-PARTY-NOTICES.txt` and `packaging/win/LICENSES/`, and ship with every download.
+
+## What's in this repository
+
+- `app/`: the Padshift app (Electron): interface, 3D view, translations, settings, updater.
+- `packaging/win/`: the notes and licence files that go into the Windows zip.
+- `tools/`: scripts that prepared the controller pictures and 3D models.
+
+The controller engine (`padshift-core.exe`) ships as a ready-made program inside each release. Its source isn't part of this repository.
+
+PlayStation, DualSense, DualShock, Xbox and Nintendo Switch are trademarks of their owners. Padshift isn't affiliated with or endorsed by Sony, Microsoft or Nintendo.

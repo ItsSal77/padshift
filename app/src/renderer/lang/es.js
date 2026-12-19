@@ -257,5 +257,6 @@
   "wel.saved": "Cada mando se recuerda.", "wel.saved.body": "Cambia un botón, una zona muerta o la luz una vez. Padshift lo guarda para ese mando y lo carga en cuanto se conecta.",
   "wel.setup": "Configuración única", "wel.setup.body": "Padshift incluye dos pequeños controladores gratuitos. Windows pide permiso una vez y no volverás a ver esto.",
   "wel.done.t": "Todo listo, {name}.",
-  "wel.done.1": "La barra inferior muestra el retardo en vivo.", "wel.done.2": "Haz clic en cualquier botón de una imagen para cambiarlo.", "wel.done.3": "En Ajustes están tus mandos y Conectar y jugar."
+  "wel.done.1": "La barra inferior muestra el retardo en vivo.", "wel.done.2": "Haz clic en cualquier botón de una imagen para cambiarlo.", "wel.done.3": "En Ajustes están tus mandos y Conectar y jugar.",
+  "kofi.title": "Apoya Padshift", "kofi.help": "Padshift es gratis y sin anuncios. Si te ayuda, puedes invitarme a un café.", "kofi.btn": "Invítame a un café", "new.title": "Novedades de {v}", "new.eyebrow": "Actualizado", "new.ok": "Entendido", "new.btn": "Novedades", "new.help": "Mira qué cambió en esta versión.", "new.like": "¿Te gusta Padshift?"
 };

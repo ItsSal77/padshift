@@ -1,0 +1,98 @@
+PADSHIFT - every controller, one app
+====================================
+
+1. Unzip this folder anywhere (for example your Desktop).
+2. Double-click Padshift.exe.
+   First time only, Windows may say "Windows protected your PC":
+   click "More info", then "Run anyway".
+3. A short welcome tour (under a minute, or press "Skip all"): language,
+   look, what new controllers should play as, and the two free drivers that
+   come with Padshift (one click, nothing to download). Windows asks
+   "Allow changes?" once: click Yes. If it says so, restart your PC.
+   To see the tour again later: Settings > About > Welcome tour > Play again.
+4. Plug in a controller with a cable, or pair it over Bluetooth
+   (Windows Settings > Bluetooth & devices > Add device), then press any
+   button on it. It appears by itself and works in games right away
+   (plug and play): a new controller plays as Xbox One / Series unless
+   you picked something else. Wired Xbox 360 and other USB pads work.
+
+Play one controller as another
+------------------------------
+Left picture: your controller. Right picture: what games see.
+New controllers start converting by themselves. To change what games see,
+pick it at the top of the right picture:
+  PS5, PS4, Xbox One / Series, Xbox 360 or Switch Pro.
+The big round On/Off button in the middle turns conversion off and on.
+  - Xbox One / Series or Xbox 360: works with almost every PC game.
+  - PS4 / PS5: PlayStation buttons (and PS5 adaptive triggers) in games
+    that support them.
+  - Switch Pro: works in Steam games and emulators only.
+Turn on "Hide from games" in the right-hand panel so games don't see two
+(or "Hide the real controller too" in Settings > Plug and play, for every
+new controller). Padshift remembers every setting for each controller;
+Settings > Your controllers lists them.
+
+Keep Padshift running (it waits in the tray, next to the clock) while you play.
+Closing the window does not stop it; right-click the tray icon > Quit to stop.
+
+Tips
+----
+- Change a button: click it on either picture and pick what it should do.
+  "Button map" lists everything; "Reset to default" undoes all changes.
+- Adaptive triggers (DualSense): leave them to the game, or make your own
+  effect. They also work when games see an Xbox controller.
+  Both triggers go back to normal when conversion is off or Padshift closes.
+- Sticks & triggers: the red circle on the stick picture is the dead zone
+  (it lights up while the stick rests inside it). A bigger dead zone fixes
+  stick drift. "More options" has the rest, like "Instant trigger".
+- The bar at the bottom shows how often the controller reports (Hz) and the
+  delay Padshift itself adds, measured live (usually well under 1 ms).
+  Speed 500 / 1000 / 2000 sets how often Padshift checks the controller.
+- Wrong picture? Click "Change picture" under your controller.
+- Controller not showing up? Click "Devices" at the top. The "Windows check"
+  there tells you in plain words what is wrong (no driver, a charge-only
+  cable, a controller hidden by HidHide...) and offers a fix button. If it
+  is still missing, press "Copy report" and send it.
+- Settings: plug and play, your controllers, sounds, language, 5 themes,
+  backgrounds, speed (1000 Hz default).
+- If a game reacts twice: turn on "Hide from games", or in Steam turn off
+  Steam Input for that game.
+
+Updates
+-------
+Put a newer Padshift zip (do not unzip it) in Documents\Padshift Updates.
+A bar appears at the top: "Restart and update" or "Later". Padshift closes,
+copies the new version over this folder and opens again by itself (about 10
+seconds). Your settings and controllers stay. Settings > About > "Open folder"
+opens the updates folder.
+With "Update automatically" on (Settings > About, on by default), you don't
+even need to click: an update waiting there installs by itself the next time
+Padshift starts.
+
+If an update doesn't install (or to install one by hand):
+1. Quit Padshift: right-click its icon next to the clock > "Quit Padshift".
+2. Unzip the new Padshift zip.
+3. Open the Padshift folder inside it, select everything, copy it, and paste it
+   into your Padshift folder. Choose "Replace the files in the destination".
+4. Start Padshift. Your settings, controllers and profiles are kept.
+Keep the Padshift folder somewhere normal (Documents, Desktop, Downloads), not
+in Program Files, so Padshift can update itself.
+
+Uninstall: quit Padshift and delete the folder. The drivers can be removed in
+Windows Settings > Apps (usbip-win2, HidHide).
+
+If Padshift doesn't open
+------------------------
+Padshift needs Windows 10 or 11 (64-bit).
+If nothing appears when you start it:
+1. Look next to the clock: Padshift may already be running there. Click its icon.
+   (Closing the window keeps Padshift running there; "Quit Padshift" ends it.)
+   A Padshift that got stuck in the background is ended by itself when you
+   start Padshift again (from 0.4.8 on).
+2. Wait a few seconds: if the graphics driver has trouble, Padshift notices and
+   starts again in a safe graphics mode by itself (3D view may be unavailable there).
+3. Still nothing: send the file padshift.log from %APPDATA%\Padshift
+   (paste that into the File Explorer address bar).
+
+Padshift is free. New versions and help: __REPO_URL__
+If you like it, you can buy me a coffee: https://ko-fi.com/saleh77

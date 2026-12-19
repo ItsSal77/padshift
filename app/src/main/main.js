@@ -159,6 +159,7 @@ const DEFAULTS = {
   autostart: false,
   autoUpdate: true,     // download new versions in the background and install them on the next start
   autoTried: '',        // the version an automatic install was last tried for (never loops on a failure)
+  notesSeen: '',        // the version whose "What's new" card was last shown (shown once after each update)
   keepInTray: true,
   autoConvert: true,    // a new controller starts converting on its own (plug and play)
   defaultTarget: 'xboxseries',   // what games see for a new controller
@@ -908,7 +909,7 @@ ipcMain.on('win', (_e, what) => {
 });
 ipcMain.handle('open:logs', () => shell.openPath(DATA));
 ipcMain.handle('open:url', (_e, url) => {
-  if (/^https:\/\/(github\.com|learn\.microsoft\.com)\//.test(url)) shell.openExternal(url);
+  if (/^https:\/\/(github\.com|learn\.microsoft\.com|ko-fi\.com)\//.test(url)) shell.openExternal(url);
 });
 
 // ------------------------------------------------------------------ lifecycle
@@ -1282,6 +1283,16 @@ function readUpdateResult() {
 }
 let lastUpdateResult = null;
 ipcMain.handle('update:apply', () => applyUpdate());
+// the "What's new" of a waiting update, read from WHAT'S NEW.txt inside its zip (newest section only)
+ipcMain.handle('update:notes', () => {
+  if (!updateFound) return null;
+  try {
+    const buf = zipEntry(updateFound.file, "Padshift/WHAT'S NEW.txt");
+    if (!buf) return null;
+    const text = buf.toString('utf8').replace(/\r/g, '').slice(0, 20000);
+    return { version: updateFound.version, text: text.split(/\n-{3,}\s*\n/)[0] };
+  } catch (_) { return null; }
+});
 ipcMain.handle('update:check', async () => {
   scanUpdates();
   if (UPDATE_FEED && !updateFound) await Promise.race([checkOnline(true), new Promise((r) => setTimeout(r, 4000))]);

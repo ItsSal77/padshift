@@ -62,11 +62,17 @@ Controller pictures (resources/app.asar: src/renderer/controllers/*.svg)
     Xbox One / Series: "Xbox One Controller" by tive-o,
         https://sketchfab.com/3d-models/3b6e6d2bb187444ea66c27708cf861de
         Also: texture cleaned (dirt, scratches and green tint removed).
-    PS5 (DualSense): DualSense model, CC BY 4.0. [AUTHOR + LINK TO BE ADDED]
-    PS4 (DualShock 4): "DualShock 4 Wireless" model, CC BY 4.0.
-        [AUTHOR + LINK TO BE ADDED]
-    Xbox 360: Xbox 360 controller game asset, CC BY 4.0. [AUTHOR + LINK TO BE ADDED]
-    Switch Pro: made with Meshy AI. [CREATOR + LICENCE TO BE CONFIRMED]
+    PS5 (DualSense): "Playstation 5 Dualsense" by AHarmlessPotato,
+        https://sketchfab.com/3d-models/playstation-5-dualsense-878c1f882808477ab81c2fe86d5a3936
+        Also: split into separate buttons.
+    PS4 (DualShock 4): "DualShock 4 Wireless Controller" by albertolicea00,
+        https://sketchfab.com/3d-models/dualshock-4-wireless-controller-96d285ca2f974c2c8dab003852e2f4c7
+    Xbox 360: "xbox 360 controller (improvised) - Game Asset" by ScreamingHomie,
+        https://sketchfab.com/3d-models/xbox-360-controller-improvised-game-asset-86824064287b4c1fbc8810f5144b611e
+    Switch Pro: "Nintendo Switch Pro Controller" by wdwadwadawfef4tr454feewdf
+        (Sketchfab user wffefefefesfrte4t4),
+        https://sketchfab.com/3d-models/nintendo-switch-pro-controller-7b739b6bde5445e3ba4b861ed84fdfdf
+        Also: sticks cut out so they can tilt.
 
 Fonts: Instrument Sans, Instrument Serif, IBM Plex Sans Arabic, DM Mono
     SIL Open Font Licence 1.1  (LICENSES/font-*.txt)

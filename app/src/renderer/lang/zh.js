@@ -257,5 +257,6 @@
   "wel.saved": "每个手柄都会被记住。", "wel.saved.body": "按键、死区或灯光只需改一次。Padshift 会为该手柄保存设置，并在它连接时立即载入。",
   "wel.setup": "一次性设置", "wel.setup.body": "Padshift 附带两个小巧的免费驱动。Windows 只会询问一次权限，之后不会再看到这个页面。",
   "wel.done.t": "一切就绪，{name}。",
-  "wel.done.1": "底部栏实时显示延迟。", "wel.done.2": "点击图片上的任意按键即可更改。", "wel.done.3": "在设置中可以找到你的手柄和即插即玩。"
+  "wel.done.1": "底部栏实时显示延迟。", "wel.done.2": "点击图片上的任意按键即可更改。", "wel.done.3": "在设置中可以找到你的手柄和即插即玩。",
+  "kofi.title": "支持 Padshift", "kofi.help": "Padshift 免费且无广告。如果它对你有帮助，可以请我喝杯咖啡。", "kofi.btn": "请我喝杯咖啡", "new.title": "{v} 版本的新内容", "new.eyebrow": "已更新", "new.ok": "知道了", "new.btn": "新内容", "new.help": "查看此版本的变化。", "new.like": "喜欢 Padshift 吗？"
 };

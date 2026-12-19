@@ -257,5 +257,6 @@
   "wel.saved": "Jeder Controller wird gemerkt.", "wel.saved.body": "Ändere einmal eine Taste, eine Totzone oder das Licht. Padshift speichert es für diesen Controller und lädt es, sobald er sich verbindet.",
   "wel.setup": "Einmalige Einrichtung", "wel.setup.body": "Padshift bringt zwei kleine kostenlose Treiber mit. Windows fragt einmal nach Erlaubnis, danach siehst du das nicht wieder.",
   "wel.done.t": "Alles bereit, {name}.",
-  "wel.done.1": "Die untere Leiste zeigt die Verzögerung live.", "wel.done.2": "Klicke auf eine Taste in einem Bild, um sie zu ändern.", "wel.done.3": "In den Einstellungen findest du deine Controller und Einstecken und spielen."
+  "wel.done.1": "Die untere Leiste zeigt die Verzögerung live.", "wel.done.2": "Klicke auf eine Taste in einem Bild, um sie zu ändern.", "wel.done.3": "In den Einstellungen findest du deine Controller und Einstecken und spielen.",
+  "kofi.title": "Padshift unterstützen", "kofi.help": "Padshift ist kostenlos und ohne Werbung. Wenn es dir hilft, kannst du mir einen Kaffee spendieren.", "kofi.btn": "Spendier mir einen Kaffee", "new.title": "Neu in {v}", "new.eyebrow": "Aktualisiert", "new.ok": "Verstanden", "new.btn": "Neuigkeiten", "new.help": "Sieh dir an, was sich in dieser Version geändert hat.", "new.like": "Gefällt dir Padshift?"
 };

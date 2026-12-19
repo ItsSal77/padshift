@@ -43,6 +43,7 @@
   // ------------------------------------------------------------------ icons
   const I = {
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="steam" d="M8.5 2.8c-.7.9.7 1.6 0 2.6M12 2.8c-.7.9.7 1.6 0 2.6"/><path d="M4.5 8.5h12v5.2a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10h1.3a2.3 2.3 0 0 1 0 4.6h-1.6"/><path d="M4 21h13"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.1" fill="currentColor"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor"/><circle cx="4.6" cy="17.5" r="1.1" fill="currentColor"/></svg>',
     min: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h10"/></svg>',
     max: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg>',
@@ -467,6 +468,7 @@
       <div class="brand">${I.logo}<span class="wordmark">Pad<em>shift</em></span>${S.demo ? `<span class="demo-badge">${esc(t('demo'))}</span>` : ''}</div>
       <div class="pills" id="pills" style="--ph:${phase(1600)}">${statusPills()}</div>
       <div class="tb-spacer"></div>
+      <button class="tb-btn kofi" data-act="kofi" title="${esc(t('kofi.title'))}" aria-label="${esc(t('kofi.title'))}">${I.coffee}</button>
       <button class="tb-btn" data-act="raw" title="${esc(t('raw.title'))}">${I.list}<span>${esc(t('raw.short'))}</span></button>
       <button class="tb-btn ${S.sheet === 'settings' ? 'active' : ''}" data-act="settings" title="${esc(t('nav.settings'))}">${I.gear}<span>${esc(t('nav.settings'))}</span></button>
       <div class="winbtns">
@@ -1205,6 +1207,8 @@
         ${S.update && S.update.repo ? `<div class="row"><div class="lbl"><span>${esc(t('about.gh'))}</span><small>${esc(t('about.gh.help'))}</small></div>
           <div class="btnrow"><button class="btnx sm" data-act="gh-releases">${esc(t('about.gh.notes'))}</button><button class="btnx sm" data-act="gh-issue">${esc(t('about.gh.issue'))}</button></div></div>` : ''}
         <div class="row"><div class="lbl"><span>${esc(t('wel.replay'))}</span><small>${esc(t('wel.replay.help'))}</small></div><button class="btnx sm" data-act="wel-replay">${esc(t('wel.replay.btn'))}</button></div>
+        ${notesFor(S.version) ? `<div class="row"><div class="lbl"><span>${esc(t('new.btn'))}</span><small>${esc(t('new.help'))}</small></div><button class="btnx sm" data-act="news">${esc(t('new.btn'))}</button></div>` : ''}
+        <div class="row kofi-row"><div class="lbl"><span>${esc(t('kofi.title'))}</span><small>${esc(t('kofi.help'))}</small></div><button class="btnx sm kofi-btn" data-act="kofi">${I.coffee}<span>${esc(t('kofi.btn'))}</span></button></div>
         <p class="muted">${esc(t('about.body'))}</p>
         <p class="muted">${esc(t('about.art'))} ${credits.map((c) => `${esc(c.name)} (${esc(c.license)})`).join(' · ')}. ${esc(t('about.db'))}</p>
         ${models3d.length ? `<p class="muted">${esc(t('about.models'))} ${models3d.map((c) => `${esc(c.name)} (${esc(c.license)})`).join(' · ')}.</p>` : ''}
@@ -1521,7 +1525,45 @@
     el.innerHTML = `<div class="updbar ${fresh ? 'in' : ''} ${failed ? 'bad' : ''}" data-v="${esc(`${u.version}:${u.state}`)}">
       <span class="ud">${busy ? '<i class="spin"></i>' : I.reset}</span><span class="ut">${esc(text)}</span>
       ${busy ? '' : `<button class="btnx sm primary" data-act="upd-now">${esc(t(failed ? 'upd.retry' : 'upd.now'))}</button>
+      ${failed ? '' : `<button class="btnx sm ghost" data-act="upd-news">${esc(t('new.btn'))}</button>`}
       <button class="btnx sm ghost" data-act="upd-later">${esc(t('upd.later'))}</button>`}</div>`;
+  }
+
+  // ------------------------------------------------------------------ "What's new" (once after an update, or from Settings / the update bar)
+  const KOFI = 'https://ko-fi.com/saleh77';
+  function notesFor(v) {
+    const n = (window.PADSHIFT_NOTES || {})[v];
+    return n ? (n[I18N.lang] || n.en || null) : null;
+  }
+  // WHAT'S NEW.txt of a waiting update: headings are plain lines, items start with "- "
+  function notesFromText(text) {
+    const out = [];
+    for (const raw of String(text || '').split('\n').slice(1)) {
+      const ln = raw.replace(/\s+$/, '');
+      if (!ln.trim()) continue;
+      if (/^- /.test(ln)) { if (!out.length) out.push(['', []]); out[out.length - 1][1].push(ln.slice(2)); }
+      else if (/^\s/.test(ln) && out.length && out[out.length - 1][1].length) { const it = out[out.length - 1][1]; it[it.length - 1] += ` ${ln.trim()}`; }
+      else out.push([ln.trim(), []]);
+    }
+    return out.filter((g) => g[1].length || g[0]);
+  }
+  function showNews(v, groups, preview) {
+    if (!groups || !groups.length) return;
+    const el = $('#news');
+    el.innerHTML = `<div class="news-bg" data-act="news-bg"><div class="news" role="dialog" aria-modal="true">
+      <div class="news-top"><span class="eyebrow">${esc(preview ? t('new.btn') : t('new.eyebrow'))} · <span class="num">v${esc(v)}</span></span><button class="tb-btn" data-act="news-close" title="${esc(t('win.close'))}">${I.close}</button></div>
+      <h1>${esc(t('new.title', { v }))}</h1>
+      ${groups.map(([h, items]) => `${h ? `<h3>${esc(h)}</h3>` : ''}${items.length ? `<ul class="welist">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('')}
+      <div class="news-foot">
+        <button class="kofi-link" data-act="kofi">${I.coffee}<span>${esc(t('new.like'))} <b>${esc(t('kofi.btn'))}</b></span></button>
+        <div class="btnrow">${preview ? `<button class="btnx sm ghost" data-act="news-close">${esc(t('upd.later'))}</button><button class="btnx sm primary" data-act="upd-now">${esc(t('upd.now'))}</button>` : `<button class="btnx sm primary" data-act="news-close">${esc(t('new.ok'))}</button>`}</div>
+      </div></div></div>`;
+  }
+  function closeNews() {
+    const bg = $('#news .news-bg');
+    if (!bg || bg.classList.contains('closing')) return;
+    bg.classList.add('closing');
+    setTimeout(() => { if (bg.isConnected) bg.remove(); }, 200);
   }
 
   // ------------------------------------------------------------------ render all
@@ -2038,6 +2080,14 @@
         return render();
       }
       case 'logs': return api.openLogs();
+      case 'kofi': return api.openUrl(KOFI);
+      case 'news': return showNews(S.version, notesFor(S.version));
+      case 'news-close': return closeNews();
+      case 'news-bg': return e.target === el ? closeNews() : undefined;
+      case 'upd-news': {
+        const n = await api.updateNotes();
+        return n ? showNews(n.version, notesFromText(n.text), true) : undefined;
+      }
       case 'gh-releases': return S.update && S.update.repo ? api.openUrl(`https://github.com/${S.update.repo}/releases`) : undefined;
       case 'gh-issue': return S.update && S.update.repo ? api.openUrl(`https://github.com/${S.update.repo}/issues/new/choose`) : undefined;
       case 'wel-next':
@@ -2177,7 +2227,9 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (S.pop) {
+    if ($('#news .news-bg:not(.closing)')) {
+      closeNews();
+    } else if (S.pop) {
       closePop();
       applyHover();
     } else if (S.menu) {
@@ -2320,7 +2372,10 @@
       if (u.state === 'ready' && S.updLater !== u.version) Sfx.play('connect');
       renderUpdate();
     });
-    if (init.updated) setTimeout(() => {
+    const newsNow = S.settings.welcomeDone && S.settings.notesSeen !== S.version && notesFor(S.version);
+    if (S.settings.notesSeen !== S.version) S.settings = await api.setSettings({ notesSeen: S.version });
+    if (newsNow) setTimeout(() => showNews(S.version, notesFor(S.version)), 1400);
+    if (init.updated && !(newsNow && init.updated.ok)) setTimeout(() => {
       toast(init.updated.ok ? t('upd.done', { v: init.updated.version }) : updErrText(init.updated.error));
       Sfx.play(init.updated.ok ? 'success' : 'error');
     }, 900);

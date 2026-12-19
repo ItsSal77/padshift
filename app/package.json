@@ -1,7 +1,7 @@
 {
   "name": "padshift",
   "productName": "Padshift",
-  "version": "0.5.5",
+  "version": "1.0.0",
   "description": "One app for every controller: see it, remap it, and play it as any other controller.",
   "main": "src/main/main.js",
   "padshift": {

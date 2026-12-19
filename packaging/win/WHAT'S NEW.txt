@@ -1,6 +1,20 @@
-PADSHIFT 0.5.5 - WHAT'S NEW
+PADSHIFT 1.0 - WHAT'S NEW
 
-New languages
+Padshift 1.0
+- Padshift is now on GitHub and updates itself from there. New versions
+  install quietly, and a "What's new" card tells you what changed.
+- Free, no ads, no account. If you like it, there is a small coffee button at
+  the top to support it (ko-fi.com/saleh77).
+
+Also new
+- 10 languages: English, Arabic, Spanish, Portuguese, French, German,
+  Russian, Turkish, Chinese and Japanese.
+- Every 3D model now credits the artist who made it (Settings -> About).
+
+-----------------------------------------------------------------------------
+EARLIER VERSIONS
+
+0.5.5
 - Padshift now speaks 10 languages: English, Arabic, Spanish, Portuguese,
   French, German, Russian, Turkish, Chinese (Simplified) and Japanese.
 - Pick one in the welcome tour or in Settings -> Language. On first start

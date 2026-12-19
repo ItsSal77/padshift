@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('padshift', {
   hidHideFix: (what, inst) => ipcRenderer.invoke('check:hidhide', { what, inst }),
   openDeviceManager: () => ipcRenderer.invoke('open:devmgmt'),
   applyUpdate: () => ipcRenderer.invoke('update:apply'),
+  updateNotes: () => ipcRenderer.invoke('update:notes'),
   checkUpdate: () => ipcRenderer.invoke('update:check'),
   greet: () => ipcRenderer.invoke('app:greet'),
   openUpdates: () => ipcRenderer.invoke('update:open'),
