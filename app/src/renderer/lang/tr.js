@@ -258,5 +258,5 @@
   "wel.setup": "Tek seferlik kurulum", "wel.setup.body": "Padshift iki küçük ücretsiz sürücüyle gelir. Windows bir kez izin ister, sonra bunu bir daha görmezsin.",
   "wel.done.t": "Hazırsın, {name}.",
   "wel.done.1": "Alttaki çubuk gecikmeyi canlı gösterir.", "wel.done.2": "Değiştirmek için bir görseldeki herhangi bir tuşa tıkla.", "wel.done.3": "Ayarlar'da kolların ve Tak ve oyna bulunur.",
-  "kofi.title": "Padshift’i destekle", "kofi.help": "Padshift ücretsiz ve reklamsız. İşine yarıyorsa bana bir kahve ısmarlayabilirsin.", "kofi.btn": "Bana bir kahve ısmarla", "new.title": "{v} sürümündeki yenilikler", "new.eyebrow": "Güncellendi", "new.ok": "Tamam", "new.btn": "Yenilikler", "new.help": "Bu sürümde nelerin değiştiğini gör.", "new.like": "Padshift’i beğendin mi?"
+  "kofi.title": "Padshift’i destekle", "kofi.help": "Padshift ücretsiz ve reklamsız. İşine yarıyorsa bana bir kahve ısmarlayabilirsin.", "kofi.btn": "Bana bir kahve ısmarla", "kofi.short": "Destekle", "kofi.opening": "Ko-fi tarayıcında açılıyor…", "kofi.fail": "Tarayıcı açılamadı. ko-fi.com/saleh77 adresine gidebilirsin", "new.title": "{v} sürümündeki yenilikler", "new.eyebrow": "Güncellendi", "new.ok": "Tamam", "new.btn": "Yenilikler", "new.help": "Bu sürümde nelerin değiştiğini gör.", "new.like": "Padshift’i beğendin mi?"
 };

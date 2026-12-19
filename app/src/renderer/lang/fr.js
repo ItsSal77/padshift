@@ -258,5 +258,5 @@
   "wel.setup": "Configuration unique", "wel.setup.body": "Padshift inclut deux petits pilotes gratuits. Windows demande l’autorisation une fois, puis vous ne verrez plus cet écran.",
   "wel.done.t": "Tout est prêt, {name}.",
   "wel.done.1": "La barre du bas affiche la latence en direct.", "wel.done.2": "Cliquez sur un bouton d’une image pour le changer.", "wel.done.3": "Les Paramètres contiennent vos manettes et Brancher et jouer.",
-  "kofi.title": "Soutenir Padshift", "kofi.help": "Padshift est gratuit et sans pub. S’il vous aide, vous pouvez m’offrir un café.", "kofi.btn": "Offrez-moi un café", "new.title": "Nouveautés de la {v}", "new.eyebrow": "Mis à jour", "new.ok": "Compris", "new.btn": "Nouveautés", "new.help": "Voir ce qui a changé dans cette version.", "new.like": "Vous aimez Padshift ?"
+  "kofi.title": "Soutenir Padshift", "kofi.help": "Padshift est gratuit et sans pub. S’il vous aide, vous pouvez m’offrir un café.", "kofi.btn": "Offrez-moi un café", "kofi.short": "Soutenir", "kofi.opening": "Ouverture de Ko-fi dans votre navigateur…", "kofi.fail": "Impossible d’ouvrir le navigateur. Allez sur ko-fi.com/saleh77", "new.title": "Nouveautés de la {v}", "new.eyebrow": "Mis à jour", "new.ok": "Compris", "new.btn": "Nouveautés", "new.help": "Voir ce qui a changé dans cette version.", "new.like": "Vous aimez Padshift ?"
 };

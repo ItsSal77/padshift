@@ -908,8 +908,14 @@ ipcMain.on('win', (_e, what) => {
   else if (what === 'close') win.close();
 });
 ipcMain.handle('open:logs', () => shell.openPath(DATA));
-ipcMain.handle('open:url', (_e, url) => {
-  if (/^https:\/\/(github\.com|learn\.microsoft\.com|ko-fi\.com)\//.test(url)) shell.openExternal(url);
+ipcMain.handle('open:url', async (_e, url) => {
+  if (!/^https:\/\/(github\.com|learn\.microsoft\.com|ko-fi\.com)\//.test(String(url))) return false;
+  try { await shell.openExternal(url); return true; } catch (e) { log('open link failed:', e.message); }
+  // some PCs refuse the normal way (a broken default browser setting): let Windows open it instead
+  if (WIN) {
+    try { spawn('explorer.exe', [url], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); return true; } catch (e) { log('open link with explorer failed:', e.message); }
+  }
+  return false;
 });
 
 // ------------------------------------------------------------------ lifecycle

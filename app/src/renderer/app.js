@@ -468,7 +468,7 @@
       <div class="brand">${I.logo}<span class="wordmark">Pad<em>shift</em></span>${S.demo ? `<span class="demo-badge">${esc(t('demo'))}</span>` : ''}</div>
       <div class="pills" id="pills" style="--ph:${phase(1600)}">${statusPills()}</div>
       <div class="tb-spacer"></div>
-      <button class="tb-btn kofi" data-act="kofi" title="${esc(t('kofi.title'))}" aria-label="${esc(t('kofi.title'))}">${I.coffee}</button>
+      <button class="tb-btn kofi" data-act="kofi" title="${esc(t('kofi.title'))}" aria-label="${esc(t('kofi.title'))}">${I.coffee}<span>${esc(t('kofi.short'))}</span></button>
       <button class="tb-btn" data-act="raw" title="${esc(t('raw.title'))}">${I.list}<span>${esc(t('raw.short'))}</span></button>
       <button class="tb-btn ${S.sheet === 'settings' ? 'active' : ''}" data-act="settings" title="${esc(t('nav.settings'))}">${I.gear}<span>${esc(t('nav.settings'))}</span></button>
       <div class="winbtns">
@@ -2080,7 +2080,13 @@
         return render();
       }
       case 'logs': return api.openLogs();
-      case 'kofi': return api.openUrl(KOFI);
+      case 'kofi': {
+        // say so right away: the browser can open behind Padshift or take a moment
+        toast(t('kofi.opening'));
+        const ok = await api.openUrl(KOFI);
+        if (ok === false) toast(t('kofi.fail'));
+        return;
+      }
       case 'news': return showNews(S.version, notesFor(S.version));
       case 'news-close': return closeNews();
       case 'news-bg': return e.target === el ? closeNews() : undefined;

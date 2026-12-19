@@ -591,8 +591,10 @@ table.raw td.guid { max-width: 190px; overflow: hidden; text-overflow: ellipsis;
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ------------------------------------------------------------------ support + what's new */
-.tb-btn.kofi { padding: 0 9px; }
-.tb-btn.kofi:hover { color: var(--accent); }
+/* support button: a soft accent pill so it is easy to find, but calmer than the real controls */
+.tb-btn.kofi { gap: 6px; padding: 0 12px 0 10px; border-radius: 99px; color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--border-hi); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background 0.15s, color 0.15s, box-shadow 0.2s; }
+.tb-btn.kofi svg { width: 16px; height: 16px; }
+.tb-btn.kofi:hover { color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 18px var(--glow); }
 .tb-btn.kofi .steam, .kofi-link .steam, .kofi-btn .steam { opacity: 0.55; transition: opacity 0.2s; }
 .tb-btn.kofi:hover .steam, .kofi-link:hover .steam, .kofi-btn:hover .steam { opacity: 1; animation: steam 1.4s ease-in-out infinite; }
 @keyframes steam { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }

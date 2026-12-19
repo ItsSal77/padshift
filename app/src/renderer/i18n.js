@@ -278,7 +278,7 @@
     'wel.setup': 'One-time setup', 'wel.setup.body': 'Two small free drivers come with Padshift. Windows asks for permission once, then you never see this again.',
     'wel.done.t': "You're all set, {name}.",
     'wel.done.1': 'The bar at the bottom shows the live delay.', 'wel.done.2': 'Click any button on a picture to change it.', 'wel.done.3': 'Settings has your controllers and Plug and play.',
-    'kofi.title': "Support Padshift", 'kofi.help': "Padshift is free, with no ads. If it helps you, you can buy me a coffee.", 'kofi.btn': "Buy me a coffee", 'new.title': "What's new in {v}", 'new.eyebrow': "Updated", 'new.ok': "Got it", 'new.btn': "What's new", 'new.help': "See what changed in this version.", 'new.like': "Enjoying Padshift?",
+    'kofi.title': "Support Padshift", 'kofi.help': "Padshift is free, with no ads. If it helps you, you can buy me a coffee.", 'kofi.btn': "Buy me a coffee", 'kofi.short': "Support", 'kofi.opening': "Opening Ko-fi in your browser…", 'kofi.fail': "Couldn't open your browser. You can go to ko-fi.com/saleh77", 'new.title': "What's new in {v}", 'new.eyebrow': "Updated", 'new.ok': "Got it", 'new.btn': "What's new", 'new.help': "See what changed in this version.", 'new.like': "Enjoying Padshift?",
   };
 
   const ar = {
@@ -559,7 +559,7 @@
     'wel.setup': 'إعداد لمرة واحدة', 'wel.setup.body': 'يأتي مع Padshift تعريفان صغيران مجانيان. يطلب Windows الإذن مرة واحدة، ثم لن ترى هذا مجددًا.',
     'wel.done.t': 'كل شيء جاهز يا {name}.',
     'wel.done.1': 'الشريط في الأسفل يعرض التأخير مباشرة.', 'wel.done.2': 'اضغط أي زر في الصورة لتغييره.', 'wel.done.3': 'في الإعدادات تجد أياديك و«وصّل والعب».',
-    'kofi.title': "ادعم Padshift", 'kofi.help': "Padshift مجاني وبلا إعلانات. إن كان يفيدك، يمكنك أن تشتري لي قهوة.", 'kofi.btn': "اشترِ لي قهوة", 'new.title': "الجديد في {v}", 'new.eyebrow': "تم التحديث", 'new.ok': "حسنًا", 'new.btn': "ما الجديد", 'new.help': "شاهد ما تغيّر في هذا الإصدار.", 'new.like': "هل يعجبك Padshift؟",
+    'kofi.title': "ادعم Padshift", 'kofi.help': "Padshift مجاني وبلا إعلانات. إن كان يفيدك، يمكنك أن تشتري لي قهوة.", 'kofi.btn': "اشترِ لي قهوة", 'kofi.short': "ادعم", 'kofi.opening': "جارٍ فتح Ko-fi في متصفحك…", 'kofi.fail': "تعذّر فتح المتصفح. يمكنك زيارة ko-fi.com/saleh77", 'new.title': "الجديد في {v}", 'new.eyebrow': "تم التحديث", 'new.ok': "حسنًا", 'new.btn': "ما الجديد", 'new.help': "شاهد ما تغيّر في هذا الإصدار.", 'new.like': "هل يعجبك Padshift؟",
   };
 
   const DICTS = { en, ar, ...(window.PADSHIFT_LANGS || {}) };

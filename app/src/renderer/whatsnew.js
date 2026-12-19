@@ -1,6 +1,68 @@
 // Release notes shown once after an update, in the app's language (English when a language is missing).
 // Newest version first. Each version: { lang: [[heading, [item, ...]], ...] }.
 window.PADSHIFT_NOTES = {
+  '1.0.1': {
+    en: [
+      ["Fixed in 1.0.1", [
+        "The support button at the top is easier to see, and clicking it now always opens Ko-fi in your browser.",
+        "START HERE is now one file, with a quick start in all 10 languages.",
+      ]],
+    ],
+    ar: [
+      ["إصلاحات 1.0.1", [
+        "زر الدعم في الأعلى أوضح الآن، والضغط عليه يفتح Ko-fi في متصفحك دائمًا.",
+        "أصبح START HERE ملفًا واحدًا، فيه بداية سريعة بكل اللغات العشر.",
+      ]],
+    ],
+    es: [
+      ["Arreglado en 1.0.1", [
+        "El botón de apoyo de arriba se ve mejor, y al pulsarlo ahora siempre abre Ko-fi en tu navegador.",
+        "START HERE ahora es un solo archivo, con un inicio rápido en los 10 idiomas.",
+      ]],
+    ],
+    pt: [
+      ["Corrigido na 1.0.1", [
+        "O botão de apoio no topo está mais fácil de ver, e clicar nele agora sempre abre o Ko-fi no seu navegador.",
+        "O START HERE agora é um arquivo só, com um início rápido nos 10 idiomas.",
+      ]],
+    ],
+    fr: [
+      ["Corrigé dans 1.0.1", [
+        "Le bouton de soutien en haut se voit mieux, et un clic ouvre maintenant toujours Ko-fi dans votre navigateur.",
+        "START HERE est maintenant un seul fichier, avec un démarrage rapide dans les 10 langues.",
+      ]],
+    ],
+    de: [
+      ["Behoben in 1.0.1", [
+        "Der Unterstützen-Button oben ist besser zu sehen, und ein Klick öffnet Ko-fi jetzt immer im Browser.",
+        "START HERE ist jetzt eine einzige Datei, mit einem Schnellstart in allen 10 Sprachen.",
+      ]],
+    ],
+    ru: [
+      ["Исправлено в 1.0.1", [
+        "Кнопку поддержки вверху теперь легче заметить, и нажатие на неё всегда открывает Ko-fi в браузере.",
+        "START HERE теперь один файл с быстрым стартом на всех 10 языках.",
+      ]],
+    ],
+    tr: [
+      ["1.0.1'de düzeltilenler", [
+        "Üstteki destek düğmesi artık daha kolay görünüyor ve tıklayınca Ko-fi her zaman tarayıcında açılıyor.",
+        "START HERE artık tek bir dosya ve 10 dilin hepsinde hızlı başlangıç içeriyor.",
+      ]],
+    ],
+    zh: [
+      ["1.0.1 修复", [
+        "顶部的支持按钮更显眼了，点击后现在总会在浏览器中打开 Ko-fi。",
+        "START HERE 现在合并为一个文件，包含全部 10 种语言的快速入门。",
+      ]],
+    ],
+    ja: [
+      ["1.0.1 の修正", [
+        "上部の応援ボタンが見やすくなり、クリックすると必ずブラウザーで Ko-fi が開くようになりました。",
+        "START HERE が 1 つのファイルになり、10 言語すべてのクイックスタートが入りました。",
+      ]],
+    ],
+  },
   '1.0.0': {
     en: [
       ['Padshift 1.0', [

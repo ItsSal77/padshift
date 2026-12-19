@@ -1,20 +1,156 @@
-PADSHIFT - every controller, one app
+﻿PADSHIFT - every controller, one app
 ====================================
 
-1. Unzip this folder anywhere (for example your Desktop).
-2. Double-click Padshift.exe.
-   First time only, Windows may say "Windows protected your PC":
-   click "More info", then "Run anyway".
-3. A short welcome tour (under a minute, or press "Skip all"): language,
-   look, what new controllers should play as, and the two free drivers that
-   come with Padshift (one click, nothing to download). Windows asks
-   "Allow changes?" once: click Yes. If it says so, restart your PC.
-   To see the tour again later: Settings > About > Welcome tour > Play again.
-4. Plug in a controller with a cable, or pair it over Bluetooth
-   (Windows Settings > Bluetooth & devices > Add device), then press any
-   button on it. It appears by itself and works in games right away
-   (plug and play): a new controller plays as Xbox One / Series unless
-   you picked something else. Wired Xbox 360 and other USB pads work.
+The quick start is below in every language Padshift speaks. Once Padshift is
+open, the welcome tour and all the settings are in your language too.
+The full guide (in English) is at the end of this file.
+
+  English . العربية . Español . Português . Français . Deutsch . Русский
+  Türkçe . 中文 . 日本語
+
+English
+--------
+1. Unzip this folder anywhere, for example your Desktop or Documents
+   (not Program Files, or Padshift can't update itself).
+2. Double-click Padshift.exe. First time only, Windows may say
+   "Windows protected your PC": click "More info", then "Run anyway".
+3. Follow the short welcome tour. Windows asks "Allow changes?" once
+   for the free drivers: click Yes.
+4. Plug in your controller (or pair it over Bluetooth) and press any button.
+Keep Padshift running next to the clock while you play.
+If an update doesn't install: quit Padshift (right-click its icon next to the
+clock > Quit), unzip the new version and copy its files over this folder.
+
+العربية
+--------
+1. فك ضغط هذا المجلد في أي مكان، مثل سطح المكتب أو المستندات
+   (وليس Program Files، وإلا لن يستطيع Padshift تحديث نفسه).
+2. افتح Padshift.exe بنقرتين. في المرة الأولى فقط قد يقول Windows إنه حمى
+   جهازك: اضغط "مزيد من المعلومات" (More info) ثم "تشغيل على أي حال" (Run anyway).
+3. اتبع جولة الترحيب القصيرة. سيطلب Windows الإذن مرة واحدة للتعريفين
+   المجانيين: اضغط نعم.
+4. وصّل يد التحكم (أو اقرنها بالبلوتوث) واضغط أي زر.
+اترك Padshift يعمل بجانب الساعة أثناء اللعب.
+التحديثات: إذا لم يُثبَّت تحديث، أغلق Padshift (زر أيمن على أيقونته بجانب الساعة
+> Quit)، ثم فك ضغط النسخة الجديدة وانسخ ملفاتها فوق هذا المجلد.
+
+Español
+--------
+1. Descomprime esta carpeta donde quieras, por ejemplo en el Escritorio o en
+   Documentos (no en Archivos de programa, o Padshift no podrá actualizarse).
+2. Haz doble clic en Padshift.exe. Solo la primera vez, Windows puede decir que
+   protegió tu PC: pulsa "Más información" y luego "Ejecutar de todas formas".
+3. Sigue el breve recorrido de bienvenida. Windows pedirá permiso una vez para
+   los controladores gratuitos: pulsa Sí.
+4. Conecta tu mando (o vincúlalo por Bluetooth) y pulsa cualquier botón.
+Deja Padshift abierto junto al reloj mientras juegas.
+Si una actualización no se instala: cierra Padshift (clic derecho en su icono
+junto al reloj > Quit), descomprime la nueva versión y copia sus archivos
+sobre esta carpeta.
+
+Português
+---------
+1. Descompacte esta pasta onde quiser, por exemplo na Área de Trabalho ou em
+   Documentos (não em Arquivos de Programas, ou o Padshift não consegue se atualizar).
+2. Clique duas vezes em Padshift.exe. Só na primeira vez, o Windows pode dizer
+   que protegeu o seu PC: clique em "Mais informações" e depois em
+   "Executar assim mesmo".
+3. Siga o tour de boas-vindas. O Windows pede permissão uma vez para os
+   drivers gratuitos: clique em Sim.
+4. Conecte o seu controle (ou pareie por Bluetooth) e aperte qualquer botão.
+Deixe o Padshift aberto ao lado do relógio enquanto joga.
+Se uma atualização não instalar: feche o Padshift (clique direito no ícone ao
+lado do relógio > Quit), descompacte a nova versão e copie os arquivos por
+cima desta pasta.
+
+Français
+--------
+1. Décompressez ce dossier où vous voulez, par exemple sur le Bureau ou dans
+   Documents (pas dans Program Files, sinon Padshift ne peut pas se mettre à jour).
+2. Double-cliquez sur Padshift.exe. La première fois seulement, Windows peut
+   dire qu'il a protégé votre PC : cliquez sur "Informations complémentaires",
+   puis sur "Exécuter quand même".
+3. Suivez la courte visite de bienvenue. Windows demande une fois l'autorisation
+   pour les pilotes gratuits : cliquez sur Oui.
+4. Branchez votre manette (ou associez-la en Bluetooth) et appuyez sur un bouton.
+Laissez Padshift ouvert à côté de l'horloge pendant que vous jouez.
+Si une mise à jour ne s'installe pas : quittez Padshift (clic droit sur son
+icône près de l'horloge > Quit), décompressez la nouvelle version et copiez
+ses fichiers par-dessus ce dossier.
+
+Deutsch
+--------
+1. Entpacke diesen Ordner irgendwohin, zum Beispiel auf den Desktop oder in
+   Dokumente (nicht in Programme, sonst kann Padshift sich nicht aktualisieren).
+2. Doppelklicke auf Padshift.exe. Nur beim ersten Mal sagt Windows vielleicht,
+   dass es deinen PC geschützt hat: klicke auf "Weitere Informationen" und
+   dann auf "Trotzdem ausführen".
+3. Folge der kurzen Willkommenstour. Windows fragt einmal nach der Erlaubnis
+   für die kostenlosen Treiber: klicke auf Ja.
+4. Schließe deinen Controller an (oder koppel ihn per Bluetooth) und drücke
+   eine beliebige Taste.
+Lass Padshift beim Spielen neben der Uhr laufen.
+Wenn ein Update sich nicht installiert: beende Padshift (Rechtsklick auf das
+Symbol neben der Uhr > Quit), entpacke die neue Version und kopiere ihre
+Dateien über diesen Ordner.
+
+Русский
+--------
+1. Распакуйте эту папку куда угодно, например на Рабочий стол или в Документы
+   (не в Program Files, иначе Padshift не сможет обновляться).
+2. Дважды щёлкните Padshift.exe. Только в первый раз Windows может сказать,
+   что защитила ваш компьютер: нажмите "Подробнее", затем
+   "Выполнить в любом случае".
+3. Пройдите короткое приветствие. Windows один раз спросит разрешение для
+   бесплатных драйверов: нажмите Да.
+4. Подключите геймпад (или соедините по Bluetooth) и нажмите любую кнопку.
+Не закрывайте Padshift во время игры: он ждёт рядом с часами.
+Если обновление не установилось: закройте Padshift (правый щелчок по значку
+рядом с часами > Quit), распакуйте новую версию и скопируйте её файлы
+поверх этой папки.
+
+Türkçe
+--------
+1. Bu klasörü istediğin yere çıkar, örneğin Masaüstü ya da Belgeler
+   (Program Files değil, yoksa Padshift kendini güncelleyemez).
+2. Padshift.exe'ye çift tıkla. Sadece ilk seferde Windows bilgisayarını
+   koruduğunu söyleyebilir: "Ek bilgi"ye, sonra "Yine de çalıştır"a tıkla.
+3. Kısa karşılama turunu takip et. Windows ücretsiz sürücüler için bir kez
+   izin ister: Evet'e tıkla.
+4. Kontrolcünü bağla (ya da Bluetooth ile eşle) ve herhangi bir tuşa bas.
+Oynarken Padshift saatin yanında açık kalsın.
+Bir güncelleme yüklenmezse: Padshift'i kapat (saatin yanındaki simgesine sağ
+tıkla > Quit), yeni sürümü çıkar ve dosyalarını bu klasörün üzerine kopyala.
+
+中文
+--------
+1. 把这个文件夹解压到任意位置，例如桌面或“文档”
+   （不要放在 Program Files，否则 Padshift 无法自动更新）。
+2. 双击 Padshift.exe。仅第一次，Windows 可能提示“Windows 已保护你的电脑”：
+   点击“更多信息”，然后点“仍要运行”。
+3. 跟着简短的欢迎引导走。Windows 会为免费驱动询问一次权限：点击“是”。
+4. 连接手柄（或通过蓝牙配对），然后按任意按键。
+玩游戏时让 Padshift 在时钟旁边保持运行。
+如果更新没有安装：退出 Padshift（右键点击时钟旁的图标 > Quit），
+解压新版本，把其中的文件复制到这个文件夹并覆盖。
+
+日本語
+--------
+1. このフォルダーを好きな場所に展開します（例：デスクトップやドキュメント）。
+   Program Files には置かないでください。自動更新ができなくなります。
+2. Padshift.exe をダブルクリックします。初回だけ「Windows によって PC が
+   保護されました」と出ることがあります：「詳細情報」→「実行」をクリック。
+3. 短いウェルカムツアーに従います。無料ドライバーのために Windows が
+   一度だけ許可を求めます：「はい」をクリック。
+4. コントローラーを接続（または Bluetooth でペアリング）して、どれかのボタンを押します。
+プレイ中は Padshift を時計の横で起動したままにしてください。
+更新がインストールされない場合：Padshift を終了し（時計の横のアイコンを
+右クリック > Quit）、新しいバージョンを展開して、そのファイルをこのフォルダーに
+上書きコピーしてください。
+
+============================================
+FULL GUIDE (English)
+============================================
 
 Play one controller as another
 ------------------------------
@@ -60,14 +196,14 @@ Tips
 
 Updates
 -------
-Put a newer Padshift zip (do not unzip it) in Documents\Padshift Updates.
-A bar appears at the top: "Restart and update" or "Later". Padshift closes,
-copies the new version over this folder and opens again by itself (about 10
-seconds). Your settings and controllers stay. Settings > About > "Open folder"
-opens the updates folder.
+Padshift checks GitHub for new versions by itself and downloads them into
+Documents\Padshift Updates (Settings > About > "Check now" checks right away).
+A bar appears at the top: "Restart and update", "What's new" or "Later".
+Padshift closes, copies the new version over this folder and opens again by
+itself (about 10 seconds). Your settings and controllers stay.
 With "Update automatically" on (Settings > About, on by default), you don't
-even need to click: an update waiting there installs by itself the next time
-Padshift starts.
+even need to click: the update installs by itself the next time Padshift starts.
+You can also put a newer Padshift zip there yourself (do not unzip it).
 
 If an update doesn't install (or to install one by hand):
 1. Quit Padshift: right-click its icon next to the clock > "Quit Padshift".

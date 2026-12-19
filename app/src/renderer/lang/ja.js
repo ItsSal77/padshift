@@ -258,5 +258,5 @@
   "wel.setup": "一度だけの準備", "wel.setup.body": "Padshift には小さな無料ドライバーが 2 つ付いています。Windows が一度だけ許可を求め、そのあとこの画面は二度と表示されません。",
   "wel.done.t": "準備完了です、{name} さん。",
   "wel.done.1": "下のバーに遅延がリアルタイムで表示されます。", "wel.done.2": "画像のボタンをクリックすると変更できます。", "wel.done.3": "設定には、あなたのコントローラーとプラグ＆プレイがあります。",
-  "kofi.title": "Padshift を応援", "kofi.help": "Padshift は無料で広告もありません。役に立ったら、コーヒーをおごってもらえるとうれしいです。", "kofi.btn": "コーヒーをおごる", "new.title": "{v} の新機能", "new.eyebrow": "更新しました", "new.ok": "OK", "new.btn": "新機能", "new.help": "このバージョンの変更点を見る。", "new.like": "Padshift は気に入りましたか？"
+  "kofi.title": "Padshift を応援", "kofi.help": "Padshift は無料で広告もありません。役に立ったら、コーヒーをおごってもらえるとうれしいです。", "kofi.btn": "コーヒーをおごる", "kofi.short": "応援", "kofi.opening": "ブラウザーで Ko-fi を開いています…", "kofi.fail": "ブラウザーを開けませんでした。ko-fi.com/saleh77 を開いてください", "new.title": "{v} の新機能", "new.eyebrow": "更新しました", "new.ok": "OK", "new.btn": "新機能", "new.help": "このバージョンの変更点を見る。", "new.like": "Padshift は気に入りましたか？"
 };

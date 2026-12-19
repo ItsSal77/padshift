@@ -258,5 +258,5 @@
   "wel.setup": "Configuração única", "wel.setup.body": "O Padshift vem com dois pequenos drivers gratuitos. O Windows pede permissão uma vez e você não verá isso de novo.",
   "wel.done.t": "Tudo pronto, {name}.",
   "wel.done.1": "A barra de baixo mostra o atraso ao vivo.", "wel.done.2": "Clique em qualquer botão de uma imagem para mudá-lo.", "wel.done.3": "Em Configurações ficam seus controles e Conectar e jogar.",
-  "kofi.title": "Apoie o Padshift", "kofi.help": "O Padshift é grátis e sem anúncios. Se ele te ajuda, você pode me pagar um café.", "kofi.btn": "Me pague um café", "new.title": "Novidades da {v}", "new.eyebrow": "Atualizado", "new.ok": "Entendi", "new.btn": "Novidades", "new.help": "Veja o que mudou nesta versão.", "new.like": "Curtindo o Padshift?"
+  "kofi.title": "Apoie o Padshift", "kofi.help": "O Padshift é grátis e sem anúncios. Se ele te ajuda, você pode me pagar um café.", "kofi.btn": "Me pague um café", "kofi.short": "Apoiar", "kofi.opening": "Abrindo o Ko-fi no seu navegador…", "kofi.fail": "Não foi possível abrir o navegador. Acesse ko-fi.com/saleh77", "new.title": "Novidades da {v}", "new.eyebrow": "Atualizado", "new.ok": "Entendi", "new.btn": "Novidades", "new.help": "Veja o que mudou nesta versão.", "new.like": "Curtindo o Padshift?"
 };
