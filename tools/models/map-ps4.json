@@ -1,0 +1,5 @@
+{"parts":{"Button_Cross":"south","Button_Circle":"east","Button_Square":"west","Button_Triangle":"north",
+"Dpad_Up":"up","Dpad_Down":"down","Dpad_Left":"left","Dpad_Right":"right",
+"Button_Share":"back","Button_Options":"start","Button_PS":"guide","Touchpad":"touchpad","Lightbar":"lightbar",
+"Button_L1":"lb","Button_R1":"rb","Trigger_L2":"lt","Trigger_R2":"rt","Stick_L":"ls","Stick_R":"rs"},
+"rename_mats":{"DS4 Lightbar.001":"led"}, "stick_drop":0.12}
