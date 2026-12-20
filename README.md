@@ -60,6 +60,32 @@ Keep Padshift running in the tray (next to the clock) while you play.
 | Windows 10 / 11 (64-bit) | ✅ Available |
 | Linux | 🚧 Coming soon |
 
+## Is it safe?
+
+Fair question. Padshift is new, it isn't code-signed yet, and it installs drivers, which is exactly the kind of thing you should be careful with. So here is what it really does.
+
+**What it does.** It reads your controller and creates a virtual one (Xbox, PS5 and so on) that games see instead. That's the whole job.
+
+**The two drivers, and why.** A game only sees a controller if Windows thinks one is plugged in, so Padshift needs two free, open-source drivers:
+
+- [usbip-win2](https://github.com/vadimgrn/usbip-win2) 0.9.8.1 lets Padshift plug in the virtual controller. It's signed by Microsoft.
+- [HidHide](https://github.com/nefarius/HidHide) 1.5.230 hides your real controller from games, so they don't see two.
+
+They're only installed when you click Install in the welcome tour, and Windows asks for your permission first. Both installers come inside the zip, and Padshift checks that they're the exact files it expects and properly signed before it runs them. If those copies are missing or were changed, it gets the same drivers from their official sources instead (their GitHub pages, or winget for HidHide). Hiding a controller also asks for permission, because HidHide's settings need admin rights.
+
+**When it goes online.**
+
+- To check this GitHub page for a new version: 5 seconds after it starts, then every 6 hours. Updates only come from GitHub, and each one is checked against its `.sha256` file before it's installed. You can turn this off in Settings → About, and then it only checks when you press Check now.
+- To download the drivers, but only if the copies in the zip are missing or changed.
+
+That's all. No telemetry, no analytics, no crash reports, no account, no ads. The Support button only opens [ko-fi.com/saleh77](https://ko-fi.com/saleh77) in your browser; the app doesn't send anything to Ko-fi.
+
+**Your data stays on your PC.** Settings and logs are in `%APPDATA%\Padshift`. "Copy report" puts text on your clipboard, and nothing is sent unless you paste it somewhere yourself.
+
+**What's open and what isn't.** The app itself (window, settings, updater and driver installer) is in `app/` in this repository, so you can read it. The controller engine, `padshift-core.exe`, is not open source. Its only network use is a connection to VIIPER on your own PC (127.0.0.1); it has no code for reaching websites. [VIIPER](https://github.com/Alia5/VIIPER) is open source, and Padshift starts it with its own update check turned off.
+
+**Antivirus results.** I scanned the 1.0.4 zip on VirusTotal: 62 of 63 engines found nothing ([see the scan](https://www.virustotal.com/gui/file/4db99a59ceaed55fe9e9472942b95174a1e09e84662566eb63deea653bc55aac)). The one hit is Rising, with an automatic AI guess (`Trojan.Kryptik@AI.94`). Malwarebytes on my own PC found nothing either. Guesses like that are common for new programs that aren't signed yet.
+
 ## Updates
 
 Padshift checks this page for new versions and installs them by itself the next time it starts. Your controllers and settings are kept. You can turn this off in Settings → About.
