@@ -23,6 +23,10 @@ Padshift makes your controller look like the one a game expects. Plug in a PS5, 
 
 It replaces DS4Windows, DSX and the old Xbox 360 tools with one app.
 
+## See it in action
+
+https://github.com/user-attachments/assets/6be4128f-b3dc-47f3-9c60-a7133bf2832d
+
 ## Features
 
 - **Any controller:** DualSense, DualShock 4, DualShock 3, Xbox One / Series, Xbox 360, Switch Pro, and unknown pads, with the layout guessed automatically.
