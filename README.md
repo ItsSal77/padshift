@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/main-3d.png" alt="Padshift showing a DualSense in 3D, played as an Xbox controller" width="860">
+  <img src="app/assets/icon.png" alt="Padshift logo" width="120">
 </p>
 
 <h1 align="center">Padshift</h1>
@@ -11,6 +11,10 @@ Use any controller in any PC game. Free, no ads, no account.</p>
 </p>
 <p align="center">
   <a href="https://ko-fi.com/saleh77"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
+</p>
+
+<p align="center">
+  <img src="docs/img/main-3d.png" alt="Padshift showing a DualSense in 3D, played as an Xbox controller" width="860">
 </p>
 
 ---
