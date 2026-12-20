@@ -102,7 +102,8 @@ Full licence texts are in `packaging/win/THIRD-PARTY-NOTICES.txt` and `packaging
 
 - `app/`: the Padshift app (Electron): interface, 3D view, translations, settings, updater.
 - `packaging/win/`: the notes and licence files that go into the Windows zip.
-- `tools/`: scripts that prepared the controller pictures and 3D models.
+- `tools/models/`: scripts that prepared the controller pictures and 3D models.
+- `tools/build/`: the build kit that makes each Windows release zip, and its tests (see `tools/build/BUILD.md`).
 
 The controller engine (`padshift-core.exe`) ships as a ready-made program inside each release. Its source isn't part of this repository.
 

@@ -1,0 +1,8 @@
+# what the tests leave behind
+tests/**/*.png
+tests/*/*-??????/
+tests/e2e/inst/
+tests/e2e/new/
+tests/e2e/served/
+tests/e2e/cfg/
+tests/e2e/Docs/

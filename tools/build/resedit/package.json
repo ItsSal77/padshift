@@ -1,0 +1,9 @@
+{
+  "name": "padshift-build-tools",
+  "private": true,
+  "dependencies": {
+    "@electron/asar": "3.4.1",
+    "pe-library": "1.0.1",
+    "resedit": "2.0.3"
+  }
+}

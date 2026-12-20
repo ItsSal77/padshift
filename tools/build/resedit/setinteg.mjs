@@ -1,0 +1,11 @@
+import * as PE from 'pe-library'; import fs from 'fs';
+const [f, hash] = process.argv.slice(2);
+const exe = PE.NtExecutable.from(fs.readFileSync(f), { ignoreCert: true });
+const r = PE.NtExecutableResource.from(exe);
+const e = r.entries.find((x) => x.type === 'INTEGRITY');
+const j = JSON.parse(Buffer.from(e.bin).toString('utf8'));
+j[0].value = hash;
+e.bin = new Uint8Array(Buffer.from(JSON.stringify(j), 'utf8')).buffer;
+r.outputResource(exe);
+fs.writeFileSync(f, Buffer.from(exe.generate()));
+console.log('set', JSON.stringify(j));
