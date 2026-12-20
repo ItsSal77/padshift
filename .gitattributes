@@ -1,0 +1,2 @@
+# Keep the 3D model build scripts out of GitHub's language bar
+tools/models/** linguist-vendored
