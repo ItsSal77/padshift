@@ -1,4 +1,5 @@
 const { _electron } = require('playwright');
+const V = require(require('path').resolve(__dirname, '../../../../app/package.json')).version; // the version being tested
 const fs = require('fs'), path = require('path');
 const OUT = __dirname, APP = process.env.APPDIR || path.join(path.resolve(__dirname, '../../../..'), 'app');
 const EL = process.env.ELECTRON;
@@ -21,7 +22,7 @@ async function launch(dir) {
   console.log('welcome errors', errs);
   // 2) done with the tour, 3D on
   const d2 = fs.mkdtempSync(path.join(OUT, 'u2-'));
-  fs.writeFileSync(path.join(d2, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: '1.0.3', view3d: true }));
+  fs.writeFileSync(path.join(d2, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: V, view3d: true }));
   ({ app, page, errs } = await launch(d2));
   await page.waitForTimeout(5000);
   await page.screenshot({ path: `${OUT}/02-main3d.png` });
@@ -53,7 +54,7 @@ async function launch(dir) {
   await app.close();
   // 3) 3D off: the 2D pictures
   const d3 = fs.mkdtempSync(path.join(OUT, 'u3-'));
-  fs.writeFileSync(path.join(d3, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: '1.0.3', view3d: false }));
+  fs.writeFileSync(path.join(d3, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: V, view3d: false }));
   ({ app, page, errs } = await launch(d3));
   await page.waitForTimeout(4000);
   await page.screenshot({ path: `${OUT}/05-main2d.png` });

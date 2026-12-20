@@ -1,9 +1,10 @@
 const { _electron } = require('playwright');
+const V = require(require('path').resolve(__dirname, '../../../../app/package.json')).version; // the version being tested
 const fs = require('fs'), path = require('path');
 const APP = process.env.APPDIR, EL = process.env.ELECTRON;
 async function run(set, shot, w = 1280) {
   const d = fs.mkdtempSync(path.join(__dirname, 'u7-'));
-  fs.writeFileSync(path.join(d, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: '1.0.3', ...set }));
+  fs.writeFileSync(path.join(d, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: V, ...set }));
   const app = await _electron.launch({ executablePath: EL, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', APP, '--no-sandbox', '--demo'], env: { ...process.env, PADSHIFT_DEMO: '1', PADSHIFT_DEMO_DIR: d } });
   const page = await app.firstWindow();
   const errs = []; page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));

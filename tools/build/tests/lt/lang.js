@@ -1,4 +1,5 @@
 const { _electron } = require('playwright');
+const V = require(require('path').resolve(__dirname, '../../../../app/package.json')).version; // the version being tested
 const fs = require('fs'), path = require('path');
 const OUT = __dirname, APP = process.env.APPDIR || path.join(path.resolve(__dirname, '../../../..'), 'app');
 const EL = process.env.ELECTRON;
@@ -45,7 +46,7 @@ const clipped = (page) => page.evaluate(() => [...document.querySelectorAll('but
   // 2) each language: main screen + settings, then restart keeps it
   for (const l of LANGS) {
     const d = fs.mkdtempSync(path.join(OUT, 'm-'));
-    fs.writeFileSync(path.join(d, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, view3d: false, lang: l }));
+    fs.writeFileSync(path.join(d, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: V, view3d: false, lang: l }));
     ({ app, page, errs } = await launch(d));
     await page.waitForTimeout(3500);
     const c1 = await clipped(page);
@@ -59,7 +60,7 @@ const clipped = (page) => page.evaluate(() => [...document.querySelectorAll('but
   }
   // 3) a bad saved language falls back to English
   const d4 = fs.mkdtempSync(path.join(OUT, 'b-'));
-  fs.writeFileSync(path.join(d4, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, lang: 'xx' }));
+  fs.writeFileSync(path.join(d4, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, notesSeen: V, lang: 'xx' }));
   ({ app, page, errs } = await launch(d4));
   await page.waitForTimeout(3000);
   console.log('bad lang ->', await page.evaluate(() => I18N.lang), errs);

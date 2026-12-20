@@ -1,4 +1,6 @@
 const { _electron } = require('playwright');
+const V = require(require('path').resolve(__dirname, '../../../../app/package.json')).version; // the version being tested
+const NEXT = V.replace(/\d+$/, (n) => +n + 1); // a newer version for the waiting-update test
 const fs = require('fs'), path = require('path');
 const OUT = __dirname, APP = process.env.APPDIR || path.join(path.resolve(__dirname, '../../../..'), 'app');
 const EL = process.env.ELECTRON;
@@ -49,11 +51,11 @@ const card = (page) => page.evaluate(() => { const n = document.querySelector('#
   await app.close();
   // 3) a waiting update: the bar's "What's new" reads the zip
   const d3 = fs.mkdtempSync(path.join(OUT, 'n-')); const up = fs.mkdtempSync(path.join(OUT, 'up-'));
-  fs.writeFileSync(path.join(d3, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, lang: 'en', notesSeen: '1.0.3' }));
+  fs.writeFileSync(path.join(d3, 'settings.json'), JSON.stringify({ welcomeDone: true, tourSeen: 4, lang: 'en', notesSeen: V }));
   const z = fs.mkdtempSync(path.join(OUT, 'zz-')); fs.mkdirSync(path.join(z, 'Padshift'));
-  fs.writeFileSync(path.join(z, 'Padshift/version-info.json'), JSON.stringify({ app: 'Padshift', version: '1.0.4', platform: `${process.platform}-x64` }));
+  fs.writeFileSync(path.join(z, 'Padshift/version-info.json'), JSON.stringify({ app: 'Padshift', version: NEXT, platform: `${process.platform}-x64` }));
   fs.copyFileSync(path.join(path.resolve(__dirname, '../../../..'), "packaging/win/WHAT'S NEW.txt"), path.join(z, "Padshift/WHAT'S NEW.txt"));
-  require('child_process').execSync(`cd ${z} && zip -qr ${up}/Padshift-1.0.4-Linux-x64.zip Padshift`);
+  require('child_process').execSync(`cd ${z} && zip -qr ${up}/Padshift-${NEXT}-Linux-x64.zip Padshift`);
   ({ app, page, errs } = await launch(d3, { PADSHIFT_UPDATE_DIR: up }));
   await page.waitForTimeout(4500);
   console.log('bar:', await page.evaluate(() => document.querySelector('#upd').innerText.replace(/\n/g, ' | ')));
