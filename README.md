@@ -98,6 +98,10 @@ Controller pictures: Gamepad Asset Pack by AL2009man (MIT) and gamepadviewer-ski
 
 Full licence texts are in `packaging/win/THIRD-PARTY-NOTICES.txt` and `packaging/win/LICENSES/`, and ship with every download.
 
+## License
+
+Padshift's own code in this repository is under the [MIT License](LICENSE). The third-party parts it includes (controller pictures, 3D models, fonts, sounds and three.js) keep their own licences, listed in `packaging/win/THIRD-PARTY-NOTICES.txt`. The controller engine (`padshift-core.exe`), VIIPER and the drivers aren't in this repository, so this licence doesn't cover them.
+
 ## What's in this repository
 
 - `app/`: the Padshift app (Electron): interface, 3D view, translations, settings, updater.
