@@ -1,6 +1,58 @@
 // Release notes shown once after an update, in the app's language (English when a language is missing).
 // Newest version first. Each version: { lang: [[heading, [item, ...]], ...] }.
 window.PADSHIFT_NOTES = {
+  '1.0.4': {
+    en: [
+      ["New in 1.0.4", [
+        "Padshift now looks for a new version 5 seconds after it starts, instead of 30, so you get updates sooner.",
+      ]],
+    ],
+    ar: [
+      ["الجديد في 1.0.4", [
+        "يبحث Padshift الآن عن إصدار جديد بعد 5 ثوانٍ من تشغيله بدل 30، فتصلك التحديثات أسرع.",
+      ]],
+    ],
+    es: [
+      ["Novedades en 1.0.4", [
+        "Padshift ahora busca una versión nueva 5 segundos después de abrirse, en vez de 30, así recibes las actualizaciones antes.",
+      ]],
+    ],
+    pt: [
+      ["Novidades na 1.0.4", [
+        "O Padshift agora procura uma nova versão 5 segundos depois de abrir, em vez de 30, então as atualizações chegam mais rápido.",
+      ]],
+    ],
+    fr: [
+      ["Nouveau dans 1.0.4", [
+        "Padshift cherche maintenant une nouvelle version 5 secondes après son lancement, au lieu de 30 : les mises à jour arrivent plus vite.",
+      ]],
+    ],
+    de: [
+      ["Neu in 1.0.4", [
+        "Padshift sucht jetzt schon 5 Sekunden nach dem Start nach einer neuen Version statt erst nach 30, so kommen Updates schneller an.",
+      ]],
+    ],
+    ru: [
+      ["Новое в 1.0.4", [
+        "Теперь Padshift ищет новую версию через 5 секунд после запуска, а не через 30, поэтому обновления приходят быстрее.",
+      ]],
+    ],
+    tr: [
+      ["1.0.4'te yeni", [
+        "Padshift artık açıldıktan 30 saniye değil 5 saniye sonra yeni sürüm arıyor, böylece güncellemeler daha hızlı geliyor.",
+      ]],
+    ],
+    zh: [
+      ["1.0.4 新内容", [
+        "Padshift 现在会在启动 5 秒后检查新版本（以前是 30 秒），更新来得更快。",
+      ]],
+    ],
+    ja: [
+      ["1.0.4 の新機能", [
+        "Padshift は起動から 30 秒ではなく 5 秒後に新しいバージョンを確認するようになり、更新がより早く届きます。",
+      ]],
+    ],
+  },
   '1.0.3': {
     en: [
       ["New in 1.0.3", [

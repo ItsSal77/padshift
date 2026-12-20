@@ -1,11 +1,15 @@
-PADSHIFT 1.0.3 - WHAT'S NEW
+PADSHIFT 1.0.4 - WHAT'S NEW
+
+New in 1.0.4
+- Padshift now looks for a new version 5 seconds after it starts, instead of
+  30, so you get updates sooner.
+
+-----------------------------------------------------------------------------
+EARLIER VERSIONS
 
 New in 1.0.3
 - "Check now" shows that it is checking, instead of just looking greyed out.
 - While a new version downloads, a bar at the top shows how far it is.
-
------------------------------------------------------------------------------
-EARLIER VERSIONS
 
 Fixed in 1.0.2
 - Updates now install properly: a small window shows while Padshift updates,
